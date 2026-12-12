@@ -14,6 +14,7 @@ keywords = ["cryptography", "ecc", "authentication", "uav", "iot"]
 dependencies = [
     "ecdsa>=0.18.0",
     "cryptography>=3.4.8",
+    "fastecdsa>=2.3.2",
 ]
 
 [project.optional-dependencies]
