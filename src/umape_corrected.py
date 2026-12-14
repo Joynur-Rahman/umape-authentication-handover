@@ -379,7 +379,10 @@ class Vehicle:
         logger.info(f"  Computed AV2 = h(A4 || {uav_id} || T1)")
         
         # Compute AV3 = AV2 * a1 + c (mod order)
-        AV2_int = self.serializer.bytes_to_int(self.AV2)
+        AV2_int = (
+            self.serializer.bytes_to_int(self.AV2)
+            % self.crypto_ecc.order
+        )
         AV3_int = (AV2_int * self.a1 + self.c) % self.crypto_ecc.order
         self.AV3 = self.serializer.int_to_bytes(AV3_int)
         logger.info(f"  Computed AV3 = AV2 * a1 + c (mod order)")
@@ -498,7 +501,16 @@ class UAV:
                 return False
             logger.info(f"  Timestamp valid")
             
-            # Store received components
+            # Validate the fixed-width M1 fields before parsing them.
+            if (
+                not isinstance(m1.get('AV1'), bytes) or len(m1['AV1']) != 33
+                or not isinstance(m1.get('AV2'), bytes) or len(m1['AV2']) != 32
+                or not isinstance(m1.get('AV3'), bytes) or len(m1['AV3']) != 32
+            ):
+                logger.error("  M1 contains an invalid field encoding")
+                return False
+
+            # Store received components.
             self.AV1_point = self.crypto_ecc.point_from_compressed(m1['AV1'])
             self.AV2 = m1['AV2']
             AV3_bytes = m1['AV3']
@@ -530,27 +542,32 @@ class UAV:
                 logger.error(f"  Vehicle's A3 point not provided - cannot verify authentication")
                 return False
             
-            # Convert AV3 (bytes) to scalar integer
             AV3_scalar = self.serializer.bytes_to_int(AV3_bytes)
-            
-            # Compute LHS: AV3·G (scalar multiplication with base point)
+            if AV3_scalar >= self.crypto_ecc.order:
+                logger.error("  AV3 is not a canonical P-256 scalar")
+                return False
+
+            # AV2 is a 256-bit hash digest; interpret it modulo q in the
+            # group equation, consistently with Vehicle's AV3 calculation.
             lhs_point = self.crypto_ecc.scalar_mult_base_point(AV3_scalar)
-            lhs_bytes = lhs_point.compressed_bytes
-            
-            # Compute RHS: AV2·AV1 + A3 (point multiply + add)
-            # First: AV2·AV1 (scalar * point)
-            AV2_scalar = self.serializer.bytes_to_int(self.AV2)
-            av2_av1_point = self.crypto_ecc.scalar_mult_point(AV2_scalar, self.AV1_point)
-            
-            # Then: AV2·AV1 + A3 (point addition)
-            rhs_point = self.crypto_ecc.point_add(av2_av1_point, vehicle_A3_point)
-            rhs_bytes = rhs_point.compressed_bytes
-            
-            # Verify LHS == RHS
-            if lhs_bytes != rhs_bytes:
-                logger.error(f"  AUTHENTICATION FAILED: AV3·G != AV2·AV1 + A3")
-                logger.error(f"    LHS: {lhs_bytes.hex()[:32]}...")
-                logger.error(f"    RHS: {rhs_bytes.hex()[:32]}...")
+            AV2_scalar = (
+                self.serializer.bytes_to_int(self.AV2)
+                % self.crypto_ecc.order
+            )
+            av2_av1_point = self.crypto_ecc.scalar_mult_point(
+                AV2_scalar, self.AV1_point
+            )
+            rhs_point = self.crypto_ecc.point_add(
+                av2_av1_point, vehicle_A3_point
+            )
+
+            # Compare group elements directly; infinity has no SEC1 encoding.
+            if lhs_point != rhs_point:
+                logger.error(
+                    "  AUTHENTICATION FAILED: AV3·G != AV2·AV1 + A3"
+                )
+                logger.error("    LHS: %r", lhs_point)
+                logger.error("    RHS: %r", rhs_point)
                 return False
             
             logger.info(f"  ✓ Vehicle authentication equation verified")

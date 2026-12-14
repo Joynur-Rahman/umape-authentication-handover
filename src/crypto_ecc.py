@@ -13,7 +13,7 @@ Provides:
 This module replaces all hash-based approximations with real ECC.
 """
 
-import os
+import secrets
 import struct
 from typing import Tuple, Optional
 from cryptography.hazmat.primitives.asymmetric import ec
@@ -27,51 +27,48 @@ logger = logging.getLogger(__name__)
 
 
 class ECCPoint:
-    """
-    Wrapper for elliptic curve points.
-    Stores the public key object and provides serialization.
-    """
-    
-    def __init__(self, public_key=None, compressed_bytes=None):
-        """
-        Initialize ECCPoint.
-        
-        Args:
-            public_key: cryptography.hazmat.primitives.asymmetric.ec.EllipticCurvePublicKey
-            compressed_bytes: Pre-computed compressed point bytes (optional)
-        """
+    # Wrapper for finite P-256 points and the internal group identity.
+    def __init__(self, public_key=None, compressed_bytes=None, is_infinity=False):
+        if is_infinity and public_key is not None:
+            raise ValueError("The point at infinity cannot have a public key")
         self.public_key = public_key
         self._compressed_bytes = compressed_bytes
-    
+        self.is_infinity = bool(is_infinity)
+
     @property
-    def compressed_bytes(self) -> bytes:
-        """Get compressed point representation (33 bytes for P-256)."""
+    def compressed_bytes(self):
+        if self.is_infinity:
+            raise ValueError("The point at infinity has no SEC1 public-key encoding")
         if self._compressed_bytes is None and self.public_key:
-            # Encode as compressed point
             self._compressed_bytes = self.public_key.public_bytes(
                 encoding=serialization.Encoding.X962,
-                format=serialization.PublicFormat.CompressedPoint
+                format=serialization.PublicFormat.CompressedPoint,
             )
         return self._compressed_bytes
-    
+
     @property
-    def uncompressed_bytes(self) -> bytes:
-        """Get uncompressed point representation (65 bytes for P-256)."""
+    def uncompressed_bytes(self):
+        if self.is_infinity:
+            raise ValueError("The point at infinity has no SEC1 public-key encoding")
         if self.public_key:
             return self.public_key.public_bytes(
                 encoding=serialization.Encoding.X962,
-                format=serialization.PublicFormat.UncompressedPoint
+                format=serialization.PublicFormat.UncompressedPoint,
             )
         return None
-    
+
     def __eq__(self, other):
-        """Compare two points."""
         if not isinstance(other, ECCPoint):
             return False
+        if self.is_infinity or other.is_infinity:
+            return self.is_infinity and other.is_infinity
+        if self.public_key is None or other.public_key is None:
+            return False
         return self.compressed_bytes == other.compressed_bytes
-    
+
     def __repr__(self):
-        """String representation."""
+        if self.is_infinity:
+            return "ECCPoint(INFINITY)"
         return f"ECCPoint({self.compressed_bytes.hex()[:16]}...)"
 
 
@@ -93,7 +90,7 @@ class UMAPEECCCrypto:
         
         # Base point G (from NIST spec, stored as compressed)
         self._base_point_compressed = bytes.fromhex(
-            "026b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296"
+            "036b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296"
         )
         
         logger.info("UMAPE ECC Crypto initialized with NIST P-256")
@@ -114,23 +111,9 @@ class UMAPEECCCrypto:
             raise
     
     def generate_scalar(self) -> int:
-        """
-        Generate a cryptographically secure random scalar in [1, order-1].
-        
-        Returns:
-            Random scalar as integer
-        """
-        while True:
-            # Generate random bytes
-            random_bytes = os.urandom(32)
-            scalar = int.from_bytes(random_bytes, byteorder='big')
-            
-            # Ensure scalar is in valid range [1, order-1]
-            scalar = (scalar % (self.order - 1)) + 1
-            
-            if 1 <= scalar < self.order:
-                return scalar
-    
+        # Uniformly sample from [1, q-1], avoiding modulo-reduction bias.
+        return secrets.randbelow(self.order - 1) + 1
+
     def generate_scalar_bytes(self) -> bytes:
         """
         Generate a cryptographically secure random scalar and return as bytes.
@@ -142,172 +125,114 @@ class UMAPEECCCrypto:
         return scalar.to_bytes(32, byteorder='big')
     
     def scalar_mult_base_point(self, scalar: int) -> ECCPoint:
-        """
-        Compute P = scalar * G (scalar multiplication with base point).
-        
-        This is the core operation: k*G where G is the base point.
-        
-        Args:
-            scalar: Integer scalar in [1, order-1]
-            
-        Returns:
-            ECCPoint representing scalar * G
-            
-        Raises:
-            ValueError: If scalar is out of range
-        """
-        if not (1 <= scalar < self.order):
-            raise ValueError(f"Scalar {scalar} out of range [1, {self.order-1}]")
-        
+        if not isinstance(scalar, int) or not (0 <= scalar < self.order):
+            raise ValueError(f"Scalar {scalar} out of range [0, {self.order-1}]")
+        if scalar == 0:
+            return ECCPoint(is_infinity=True)
         try:
-            # Create a private key with the scalar value
             private_key = ec.derive_private_key(scalar, self.curve, self.backend)
-            
-            # Get the public key (which is scalar * G)
-            public_key = private_key.public_key()
-            
-            return ECCPoint(public_key)
+            return ECCPoint(private_key.public_key())
         except Exception as e:
             logger.error(f"Scalar multiplication failed: {e}")
             raise
-    
-    def scalar_mult_point(self, scalar: int, point: ECCPoint) -> ECCPoint:
-        """
-        Compute R = scalar * P using optimized fastecdsa arithmetic.
-        Returns the existing ECCPoint wrapper for compatibility.
-        """
-        if not (1 <= scalar < self.order):
-            raise ValueError(f"Scalar {scalar} out of range")
 
-        if not isinstance(point, ECCPoint) or point.public_key is None:
+    def scalar_mult_point(self, scalar: int, point: ECCPoint) -> ECCPoint:
+        if not isinstance(scalar, int) or not (0 <= scalar < self.order):
+            raise ValueError(f"Scalar {scalar} out of range [0, {self.order-1}]")
+        if not isinstance(point, ECCPoint):
+            raise ValueError("Invalid point")
+        if scalar == 0 or point.is_infinity:
+            return ECCPoint(is_infinity=True)
+        if point.public_key is None:
             raise ValueError("Invalid point")
 
         try:
-            # Extract coordinates from cryptography ECCPoint
-            point_numbers = point.public_key.public_numbers()
-
-            # Convert to fastecdsa P-256 point
-            fast_point = Point(
-                point_numbers.x,
-                point_numbers.y,
-                P256
-            )
-
-            # Optimized arbitrary-point scalar multiplication
+            numbers = point.public_key.public_numbers()
+            fast_point = Point(numbers.x, numbers.y, P256)
             result = scalar * fast_point
+            if getattr(result, "x", None) is None or getattr(result, "y", None) is None:
+                return ECCPoint(is_infinity=True)
 
-            # Convert result to uncompressed SEC1 encoding
-            encoded_point = (
+            encoded = (
                 b"\x04"
                 + result.x.to_bytes(32, "big")
                 + result.y.to_bytes(32, "big")
             )
-
-            # Reconstruct cryptography public key
-            public_key_result = ec.EllipticCurvePublicKey.from_encoded_point(
-                self.curve,
-                encoded_point
+            public_key = ec.EllipticCurvePublicKey.from_encoded_point(
+                self.curve, encoded
             )
-
-            return ECCPoint(public_key_result)
-
+            return ECCPoint(public_key)
         except Exception as e:
             logger.error(f"Point scalar multiplication failed: {e}")
             raise
 
     def point_add(self, point1: ECCPoint, point2: ECCPoint) -> ECCPoint:
-        """
-        Compute R = P + Q (point addition).
-        
-        Args:
-            point1: First ECCPoint
-            point2: Second ECCPoint
-            
-        Returns:
-            ECCPoint representing point1 + point2
-            
-        Raises:
-            ValueError: If points invalid
-        """
-        if not isinstance(point1, ECCPoint) or point1.public_key is None:
+        if not isinstance(point1, ECCPoint):
             raise ValueError("Invalid point1")
-        if not isinstance(point2, ECCPoint) or point2.public_key is None:
+        if not isinstance(point2, ECCPoint):
             raise ValueError("Invalid point2")
-        
+        if not point1.is_infinity and point1.public_key is None:
+            raise ValueError("Invalid point1")
+        if not point2.is_infinity and point2.public_key is None:
+            raise ValueError("Invalid point2")
+        if point1.is_infinity:
+            return point2
+        if point2.is_infinity:
+            return point1
+
         try:
-            p1_nums = point1.public_key.public_numbers()
-            p2_nums = point2.public_key.public_numbers()
-            
-            x1, y1 = p1_nums.x, p1_nums.y
-            x2, y2 = p2_nums.x, p2_nums.y
-            
-            result_x, result_y = self._point_add(x1, y1, x2, y2)
-            
-            point_numbers_result = ec.EllipticCurvePublicNumbers(
+            p1 = point1.public_key.public_numbers()
+            p2 = point2.public_key.public_numbers()
+            result_x, result_y = self._point_add(p1.x, p1.y, p2.x, p2.y)
+            if result_x is None or result_y is None:
+                return ECCPoint(is_infinity=True)
+            result_numbers = ec.EllipticCurvePublicNumbers(
                 result_x, result_y, self.curve
             )
-            public_key_result = point_numbers_result.public_key(self.backend)
-            
-            return ECCPoint(public_key_result)
-            
+            return ECCPoint(result_numbers.public_key(self.backend))
         except Exception as e:
             logger.error(f"Point addition failed: {e}")
             raise
-    
-    def _point_double(self, x, y) -> Tuple[int, int]:
-        """
-        Internal: Double a point on NIST P-256 curve.
-        Uses: y² = x³ - 3x + b (mod p)
-        """
-        # NIST P-256 curve parameters
+
+    def _point_double(
+        self, x: int, y: int
+    ) -> Tuple[Optional[int], Optional[int]]:
         p = self.p
-        a = -3  # Curve equation: y² = x³ - 3x + b
-        b = 0x5ac635d8aa3a93e7b3ebbd55769886bc651d06b0cc53b0f63bce3c3e27d2604b
-        
-        # Compute slope: s = (3x² + a) / (2y) mod p
-        numerator = (3 * x * x + a) % p
+        if y % p == 0:
+            return None, None
+        # P-256 has curve parameter a = -3.
+        numerator = (3 * x * x - 3) % p
         denominator = (2 * y) % p
-        denominator_inv = pow(denominator, -1, p)  # Modular inverse
-        s = (numerator * denominator_inv) % p
-        
-        # Compute result: x' = s² - 2x, y' = s(x - x') - y
-        x_new = (s * s - 2 * x) % p
-        y_new = (s * (x - x_new) - y) % p
-        
+        slope = (numerator * pow(denominator, -1, p)) % p
+        x_new = (slope * slope - 2 * x) % p
+        y_new = (slope * (x - x_new) - y) % p
         return x_new, y_new
-    
-    def _point_add(self, x1, y1, x2, y2) -> Tuple[int, int]:
-        """
-        Internal: Add two points on NIST P-256 curve.
-        """
+
+    def _point_add(
+        self,
+        x1: Optional[int], y1: Optional[int],
+        x2: Optional[int], y2: Optional[int],
+    ) -> Tuple[Optional[int], Optional[int]]:
         p = self.p
-        
-        # Handle point at infinity
-        if x1 is None:
+        if x1 is None or y1 is None:
             return x2, y2
-        if x2 is None:
+        if x2 is None or y2 is None:
             return x1, y1
-        
-        # If same x-coordinate
+
         if x1 == x2:
             if y1 == y2:
                 return self._point_double(x1, y1)
-            else:
-                # Points are inverses, result is point at infinity
+            if (y1 + y2) % p == 0:
                 return None, None
-        
-        # Compute slope: s = (y2 - y1) / (x2 - x1) mod p
+            raise ValueError("Invalid points with equal x-coordinate")
+
         numerator = (y2 - y1) % p
         denominator = (x2 - x1) % p
-        denominator_inv = pow(denominator, -1, p)
-        s = (numerator * denominator_inv) % p
-        
-        # Compute result: x3 = s² - x1 - x2, y3 = s(x1 - x3) - y1
-        x_new = (s * s - x1 - x2) % p
-        y_new = (s * (x1 - x_new) - y1) % p
-        
+        slope = (numerator * pow(denominator, -1, p)) % p
+        x_new = (slope * slope - x1 - x2) % p
+        y_new = (slope * (x1 - x_new) - y1) % p
         return x_new, y_new
-    
+
     def point_from_compressed(self, compressed_bytes: bytes) -> ECCPoint:
         """
         Reconstruct an ECCPoint from compressed bytes (33 bytes for P-256).
@@ -362,25 +287,18 @@ class UMAPEECCCrypto:
             raise ValueError(f"Invalid uncompressed point: {e}")
     
     def point_is_valid(self, point: ECCPoint) -> bool:
-        """
-        Validate that a point is on the NIST P-256 curve.
-        
-        Args:
-            point: ECCPoint to validate
-            
-        Returns:
-            True if valid, False otherwise
-        """
-        if not isinstance(point, ECCPoint) or point.public_key is None:
+        if not isinstance(point, ECCPoint):
             return False
-        
+        if point.is_infinity:
+            return True
+        if point.public_key is None:
+            return False
         try:
-            # Try to access the public key - if it's valid, the library accepts it
             _ = point.public_key.public_numbers()
             return True
         except Exception:
             return False
-    
+
     def scalar_to_bytes(self, scalar: int, length: int = 32) -> bytes:
         """
         Convert scalar to bytes.
@@ -409,21 +327,14 @@ class UMAPEECCCrypto:
         return int.from_bytes(data, byteorder='big')
     
     def point_to_bytes(self, point: ECCPoint, compressed: bool = True) -> bytes:
-        """
-        Serialize ECCPoint to bytes.
-        
-        Args:
-            point: ECCPoint to serialize
-            compressed: If True, return compressed (33 bytes); if False, uncompressed (65 bytes)
-            
-        Returns:
-            Serialized point bytes
-        """
-        if compressed:
-            return point.compressed_bytes
-        else:
-            return point.uncompressed_bytes
-    
+        if not isinstance(point, ECCPoint):
+            raise ValueError("Expected an ECCPoint")
+        if point.is_infinity:
+            raise ValueError(
+                "The point at infinity cannot be serialized as a protocol public key"
+            )
+        return point.compressed_bytes if compressed else point.uncompressed_bytes
+
     def bytes_to_point(self, data: bytes) -> ECCPoint:
         """
         Deserialize bytes to ECCPoint.
