@@ -6,32 +6,32 @@
         "M1": {
             "filename": "M1.bin",
             "size_bytes": 105,
-            "sha256": "8c316c69c33649732f1148e38f9ea610c0fdd7c53e2379635a96aa53c3186086"
+            "sha256": "38ef29e4d4a4a8a4774dd598797fdff26d84ea5002b632b7329e5cbbcc13ac9b"
         },
         "M2": {
             "filename": "M2.bin",
             "size_bytes": 138,
-            "sha256": "efb472443e233b856e2b027f41517ccea55f28500751f5b153950f7ed86ec088"
+            "sha256": "52a804142ce6572f87fa68eb1bd29c64ffe93d3530de9d95375cdca9b6cfae1e"
         },
         "M3": {
             "filename": "M3.bin",
             "size_bytes": 106,
-            "sha256": "4dac6dd416539c66674e18fa5a7e6b37f01b132776ab3d3c86d2a07d6e0d017e"
+            "sha256": "b6936ca64f4b0015f09ecdd185eee35e27d2a233de9936e31656175f49d49b3c"
         },
         "M4": {
             "filename": "M4.bin",
             "size_bytes": 106,
-            "sha256": "f935e1ff8af9a8fadda30b70d90bfe70419b188bba80421e02f132409528ab3e"
+            "sha256": "039cff24820874f39c46f23814bea5365c786e728d2e4007c8e81be0731dc8b5"
         }
     },
     "crypto_timings_ms": {
-        "generate_M1": 0.08789999992586672,
-        "verify_vehicle_at_UAV": 5.895027999940794,
-        "generate_M2": 0.08759500269661658,
-        "verify_UAV_at_RSU": 0.07532100062235259,
-        "generate_M3": 13.061041001492413,
-        "generate_M4": 12.705662000371376,
-        "verify_M4_at_vehicle": 11.999493002804229
+        "generate_M1": 1.0507299994060304,
+        "verify_vehicle_at_UAV": 0.7910309996077558,
+        "generate_M2": 0.12232700009917608,
+        "verify_UAV_at_RSU": 0.09539100028632674,
+        "generate_M3": 0.9284580000894493,
+        "generate_M4": 0.8275290001620306,
+        "verify_M4_at_vehicle": 0.8986379998532357
     },
-    "total_crypto_computation_ms": 43.91204000785365
+    "total_crypto_computation_ms": 4.714103999504005
 }

@@ -1,0 +1,41 @@
+[
+  {
+    "distance_m": 55,
+    "exit_code": 0,
+    "messages_tx": "4",
+    "messages_rx": "4",
+    "pdr": "100",
+    "authentication": "SUCCESS",
+    "key_agreement": "YES",
+    "auth_latency_ms": "30.5262",
+    "phy_drops": 0,
+    "socket_error": "N/A",
+    "log": "/home/joynur-rahman/umape_implementation/ns3_integration/results/distance_experiments/boundary_55m_20261214_232129.log"
+  },
+  {
+    "distance_m": 65,
+    "exit_code": 0,
+    "messages_tx": "4",
+    "messages_rx": "4",
+    "pdr": "100",
+    "authentication": "SUCCESS",
+    "key_agreement": "YES",
+    "auth_latency_ms": "31.5906",
+    "phy_drops": 0,
+    "socket_error": "N/A",
+    "log": "/home/joynur-rahman/umape_implementation/ns3_integration/results/distance_experiments/boundary_65m_20261214_232129.log"
+  },
+  {
+    "distance_m": 68,
+    "exit_code": 0,
+    "messages_tx": "4",
+    "messages_rx": "4",
+    "pdr": "100",
+    "authentication": "SUCCESS",
+    "key_agreement": "YES",
+    "auth_latency_ms": "31.5907",
+    "phy_drops": 0,
+    "socket_error": "N/A",
+    "log": "/home/joynur-rahman/umape_implementation/ns3_integration/results/distance_experiments/boundary_68m_20261214_232129.log"
+  }
+]

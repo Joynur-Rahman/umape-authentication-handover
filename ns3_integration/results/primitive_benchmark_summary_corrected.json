@@ -1,0 +1,218 @@
+{
+    "benchmark": "Corrected UMAPE ECC primitive benchmark",
+    "iterations_per_run": 1000,
+    "warmup_iterations": 50,
+    "number_of_runs": 5,
+    "results": [
+        {
+            "operation": "Base-point scalar multiplication (kG)",
+            "number_of_runs": 5,
+            "iterations_per_run": 1000,
+            "average_mean_ms": 0.0363695534,
+            "std_dev_across_runs_ms": 0.0030264591775622557,
+            "average_median_ms": 0.0330555,
+            "minimum_run_mean_ms": 0.034794186,
+            "maximum_run_mean_ms": 0.041759902
+        },
+        {
+            "operation": "Arbitrary-point scalar multiplication (kP)",
+            "number_of_runs": 5,
+            "iterations_per_run": 1000,
+            "average_mean_ms": 0.3676863694,
+            "std_dev_across_runs_ms": 0.012234496847405603,
+            "average_median_ms": 0.3366472,
+            "minimum_run_mean_ms": 0.356793372,
+            "maximum_run_mean_ms": 0.387480603
+        },
+        {
+            "operation": "ECC point addition (P + Q)",
+            "number_of_runs": 5,
+            "iterations_per_run": 1000,
+            "average_mean_ms": 0.036595731,
+            "std_dev_across_runs_ms": 0.0039947321713684385,
+            "average_median_ms": 0.033372,
+            "minimum_run_mean_ms": 0.033914404,
+            "maximum_run_mean_ms": 0.043605337
+        },
+        {
+            "operation": "SHA-256 hashing (UMAPE hash method)",
+            "number_of_runs": 5,
+            "iterations_per_run": 1000,
+            "average_mean_ms": 0.0007179244,
+            "std_dev_across_runs_ms": 6.0916872894954124e-05,
+            "average_median_ms": 0.000695,
+            "minimum_run_mean_ms": 0.00067354,
+            "maximum_run_mean_ms": 0.000824639
+        }
+    ],
+    "individual_runs": {
+        "Base-point scalar multiplication (kG)": [
+            {
+                "run": 1,
+                "mean_ms": 0.034947944,
+                "median_ms": 0.0311145,
+                "std_dev_ms": 0.013679509689905564,
+                "min_ms": 0.029808,
+                "max_ms": 0.186613
+            },
+            {
+                "run": 2,
+                "mean_ms": 0.041759902,
+                "median_ms": 0.040140499999999996,
+                "std_dev_ms": 0.015721203930660826,
+                "min_ms": 0.029773,
+                "max_ms": 0.308821
+            },
+            {
+                "run": 3,
+                "mean_ms": 0.03550081,
+                "median_ms": 0.031911499999999995,
+                "std_dev_ms": 0.011568632849732587,
+                "min_ms": 0.029804,
+                "max_ms": 0.240371
+            },
+            {
+                "run": 4,
+                "mean_ms": 0.034794186,
+                "median_ms": 0.030651499999999998,
+                "std_dev_ms": 0.04764947271130152,
+                "min_ms": 0.02967,
+                "max_ms": 1.494711
+            },
+            {
+                "run": 5,
+                "mean_ms": 0.034844925,
+                "median_ms": 0.0314595,
+                "std_dev_ms": 0.011732748361892814,
+                "min_ms": 0.029541,
+                "max_ms": 0.234908
+            }
+        ],
+        "Arbitrary-point scalar multiplication (kP)": [
+            {
+                "run": 1,
+                "mean_ms": 0.387480603,
+                "median_ms": 0.3495325,
+                "std_dev_ms": 0.08573254709036698,
+                "min_ms": 0.31133,
+                "max_ms": 1.143335
+            },
+            {
+                "run": 2,
+                "mean_ms": 0.363401518,
+                "median_ms": 0.33405050000000003,
+                "std_dev_ms": 0.0573964147834311,
+                "min_ms": 0.307858,
+                "max_ms": 0.700058
+            },
+            {
+                "run": 3,
+                "mean_ms": 0.356793372,
+                "median_ms": 0.3344735,
+                "std_dev_ms": 0.05233220247569916,
+                "min_ms": 0.312914,
+                "max_ms": 0.702332
+            },
+            {
+                "run": 4,
+                "mean_ms": 0.359935424,
+                "median_ms": 0.32972599999999996,
+                "std_dev_ms": 0.1751932204332919,
+                "min_ms": 0.310699,
+                "max_ms": 2.111014
+            },
+            {
+                "run": 5,
+                "mean_ms": 0.37082093,
+                "median_ms": 0.33545349999999996,
+                "std_dev_ms": 0.08269944249175774,
+                "min_ms": 0.308847,
+                "max_ms": 1.446019
+            }
+        ],
+        "ECC point addition (P + Q)": [
+            {
+                "run": 1,
+                "mean_ms": 0.035950338,
+                "median_ms": 0.0317945,
+                "std_dev_ms": 0.017625516433719363,
+                "min_ms": 0.03002,
+                "max_ms": 0.347025
+            },
+            {
+                "run": 2,
+                "mean_ms": 0.043605337,
+                "median_ms": 0.041903,
+                "std_dev_ms": 0.02314231819029052,
+                "min_ms": 0.031061,
+                "max_ms": 0.506014
+            },
+            {
+                "run": 3,
+                "mean_ms": 0.033914404,
+                "median_ms": 0.031211000000000003,
+                "std_dev_ms": 0.023332453230608705,
+                "min_ms": 0.030271,
+                "max_ms": 0.701682
+            },
+            {
+                "run": 4,
+                "mean_ms": 0.035147412,
+                "median_ms": 0.031309500000000004,
+                "std_dev_ms": 0.020805703455219256,
+                "min_ms": 0.030327,
+                "max_ms": 0.357848
+            },
+            {
+                "run": 5,
+                "mean_ms": 0.034361164,
+                "median_ms": 0.030642,
+                "std_dev_ms": 0.01752178263059035,
+                "min_ms": 0.029576,
+                "max_ms": 0.287156
+            }
+        ],
+        "SHA-256 hashing (UMAPE hash method)": [
+            {
+                "run": 1,
+                "mean_ms": 0.00067354,
+                "median_ms": 0.000655,
+                "std_dev_ms": 0.000245864551690108,
+                "min_ms": 0.000632,
+                "max_ms": 0.0068
+            },
+            {
+                "run": 2,
+                "mean_ms": 0.000700637,
+                "median_ms": 0.000688,
+                "std_dev_ms": 0.00017942999848229212,
+                "min_ms": 0.000657,
+                "max_ms": 0.004605
+            },
+            {
+                "run": 3,
+                "mean_ms": 0.000824639,
+                "median_ms": 0.000797,
+                "std_dev_ms": 0.0004328115554389942,
+                "min_ms": 0.000736,
+                "max_ms": 0.013651
+            },
+            {
+                "run": 4,
+                "mean_ms": 0.000704682,
+                "median_ms": 0.000677,
+                "std_dev_ms": 0.00035892983925205426,
+                "min_ms": 0.000656,
+                "max_ms": 0.010798
+            },
+            {
+                "run": 5,
+                "mean_ms": 0.000686124,
+                "median_ms": 0.000658,
+                "std_dev_ms": 0.0003470886329788735,
+                "min_ms": 0.000636,
+                "max_ms": 0.009984
+            }
+        ]
+    }
+}

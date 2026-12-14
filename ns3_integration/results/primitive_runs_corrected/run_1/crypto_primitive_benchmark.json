@@ -1,0 +1,58 @@
+{
+    "benchmark": "UMAPE cryptographic primitive benchmark",
+    "timestamp_utc": "2026-12-14T18:11:20.111754+00:00",
+    "curve": "NIST P-256 / secp256r1",
+    "hash_algorithm": "SHA-256",
+    "iterations": 1000,
+    "warmup_iterations": 50,
+    "python_version": "3.14.8 (main, Oct  1 2026, 20:09:47) [GCC 15.3.0]",
+    "platform": "Linux-7.3.0-15-generic-x86_64-with-glibc2.44",
+    "processor": "",
+    "cryptography_version": "51.0.1",
+    "fastecdsa_version": "4.0.0",
+    "notes": [
+        "Measures complete project methods, not isolated library internals.",
+        "Arbitrary-point multiplication includes fastecdsa-to-ECCPoint conversion.",
+        "Point addition includes coordinate extraction and result validation.",
+        "Hash timing includes input concatenation and SHA-256 computation.",
+        "Timings are wall-clock measurements using perf_counter_ns."
+    ],
+    "results": [
+        {
+            "operation": "Base-point scalar multiplication (kG)",
+            "iterations": 1000,
+            "mean_ms": 0.034947944,
+            "median_ms": 0.0311145,
+            "std_dev_ms": 0.013679509689905564,
+            "min_ms": 0.029808,
+            "max_ms": 0.186613
+        },
+        {
+            "operation": "Arbitrary-point scalar multiplication (kP)",
+            "iterations": 1000,
+            "mean_ms": 0.387480603,
+            "median_ms": 0.3495325,
+            "std_dev_ms": 0.08573254709036698,
+            "min_ms": 0.31133,
+            "max_ms": 1.143335
+        },
+        {
+            "operation": "ECC point addition (P + Q)",
+            "iterations": 1000,
+            "mean_ms": 0.035950338,
+            "median_ms": 0.0317945,
+            "std_dev_ms": 0.017625516433719363,
+            "min_ms": 0.03002,
+            "max_ms": 0.347025
+        },
+        {
+            "operation": "SHA-256 hashing (UMAPE hash method)",
+            "iterations": 1000,
+            "mean_ms": 0.00067354,
+            "median_ms": 0.000655,
+            "std_dev_ms": 0.000245864551690108,
+            "min_ms": 0.000632,
+            "max_ms": 0.0068
+        }
+    ]
+}

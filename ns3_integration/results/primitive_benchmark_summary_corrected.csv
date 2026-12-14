@@ -1,0 +1,5 @@
+operation,number_of_runs,iterations_per_run,average_mean_ms,std_dev_across_runs_ms,average_median_ms,minimum_run_mean_ms,maximum_run_mean_ms
+Base-point scalar multiplication (kG),5,1000,0.0363695534,0.0030264591775622557,0.0330555,0.034794186,0.041759902
+Arbitrary-point scalar multiplication (kP),5,1000,0.3676863694,0.012234496847405603,0.3366472,0.356793372,0.387480603
+ECC point addition (P + Q),5,1000,0.036595731,0.0039947321713684385,0.033372,0.033914404,0.043605337
+SHA-256 hashing (UMAPE hash method),5,1000,0.0007179244,6.0916872894954124e-05,0.000695,0.00067354,0.000824639

@@ -1,0 +1,5 @@
+Message,Sender,Receiver,SizeBytes,Sent,Received,NetworkDelayMs
+M1,Vehicle,UAV,105,1,1,8.69669
+M2,UAV,RSU,138,1,1,7.80069
+M3,RSU,UAV,106,1,1,6.34669
+M4,UAV,Vehicle,106,1,1,5.28669

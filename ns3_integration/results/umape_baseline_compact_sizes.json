@@ -1,0 +1,2102 @@
+[
+    {
+        "experiment_id": 1,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.07014000038907398,
+            "uav_verify_vehicle": 0.5806739991385257,
+            "uav_generate_m2": 0.06494899935205467,
+            "rsu_verify_uav": 0.06748200030415319,
+            "rsu_generate_m3": 0.7467109990102472,
+            "uav_generate_m4": 0.7754010002827272,
+            "vehicle_verify_m4": 0.8410270002059406
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.1463839986827224
+    },
+    {
+        "experiment_id": 2,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.07436799933202565,
+            "uav_verify_vehicle": 0.5804329994134605,
+            "uav_generate_m2": 0.06299699998635333,
+            "rsu_verify_uav": 0.08881500070856418,
+            "rsu_generate_m3": 1.303007000387879,
+            "uav_generate_m4": 1.0662840013537789,
+            "vehicle_verify_m4": 1.1537270002008881
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 4.32963100138295
+    },
+    {
+        "experiment_id": 3,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.05300399971019942,
+            "uav_verify_vehicle": 0.7638080005563097,
+            "uav_generate_m2": 0.09838000005402137,
+            "rsu_verify_uav": 0.06534299973282032,
+            "rsu_generate_m3": 0.7768639989080839,
+            "uav_generate_m4": 0.7694470004935283,
+            "vehicle_verify_m4": 0.7919390009192284
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.3187850003741914
+    },
+    {
+        "experiment_id": 4,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.05190699994273018,
+            "uav_verify_vehicle": 0.4612769989762455,
+            "uav_generate_m2": 0.04987499960407149,
+            "rsu_verify_uav": 0.08327499926963355,
+            "rsu_generate_m3": 0.729231000150321,
+            "uav_generate_m4": 0.7510110008297488,
+            "vehicle_verify_m4": 0.7867770000302698
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.9133529988030205
+    },
+    {
+        "experiment_id": 5,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04663300023821648,
+            "uav_verify_vehicle": 0.4626760000974173,
+            "uav_generate_m2": 0.051680999604286626,
+            "rsu_verify_uav": 0.05356700057745911,
+            "rsu_generate_m3": 0.7226010002341354,
+            "uav_generate_m4": 0.72694499976933,
+            "vehicle_verify_m4": 0.7295340001292061
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.793637000650051
+    },
+    {
+        "experiment_id": 6,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.05046499973104801,
+            "uav_verify_vehicle": 0.49502299953019246,
+            "uav_generate_m2": 0.05437599975266494,
+            "rsu_verify_uav": 0.05575199975282885,
+            "rsu_generate_m3": 0.799621000624029,
+            "uav_generate_m4": 0.8581990005041007,
+            "vehicle_verify_m4": 0.7686059998377459
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.08204199973261
+    },
+    {
+        "experiment_id": 7,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04930000068270601,
+            "uav_verify_vehicle": 0.4666679997171741,
+            "uav_generate_m2": 0.051323999286978506,
+            "rsu_verify_uav": 0.11082200035161804,
+            "rsu_generate_m3": 0.7746690007479629,
+            "uav_generate_m4": 0.7588240005134139,
+            "vehicle_verify_m4": 0.7483660010620952
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.9599730023619486
+    },
+    {
+        "experiment_id": 8,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04656500095734373,
+            "uav_verify_vehicle": 0.4823140006919857,
+            "uav_generate_m2": 0.05448199954116717,
+            "rsu_verify_uav": 0.05453099947771989,
+            "rsu_generate_m3": 0.7425220010190969,
+            "uav_generate_m4": 0.8392979998461669,
+            "vehicle_verify_m4": 0.8274539995909436
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.047166001124424
+    },
+    {
+        "experiment_id": 9,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.051107999752275646,
+            "uav_verify_vehicle": 0.6999309989623725,
+            "uav_generate_m2": 0.098486001661513,
+            "rsu_verify_uav": 0.0661509984638542,
+            "rsu_generate_m3": 0.8246099987445632,
+            "uav_generate_m4": 0.7834970001567854,
+            "vehicle_verify_m4": 0.7461170007445617
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.2698999984859256
+    },
+    {
+        "experiment_id": 10,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04659200021706056,
+            "uav_verify_vehicle": 0.4528579993348103,
+            "uav_generate_m2": 0.05222000072535593,
+            "rsu_verify_uav": 0.08252400039054919,
+            "rsu_generate_m3": 0.7456070015905425,
+            "uav_generate_m4": 0.7038669991743518,
+            "vehicle_verify_m4": 0.7379380003840197
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.82160600181669
+    },
+    {
+        "experiment_id": 11,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04635400000552181,
+            "uav_verify_vehicle": 0.44713100032822695,
+            "uav_generate_m2": 0.047465000534430146,
+            "rsu_verify_uav": 0.05092900028103031,
+            "rsu_generate_m3": 0.7871439993323293,
+            "uav_generate_m4": 0.782611001341138,
+            "vehicle_verify_m4": 0.8993039991764817
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.0609380009991582
+    },
+    {
+        "experiment_id": 12,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.0539659995411057,
+            "uav_verify_vehicle": 0.6671239989373134,
+            "uav_generate_m2": 0.11604899918893352,
+            "rsu_verify_uav": 0.07161800022004172,
+            "rsu_generate_m3": 0.8313250000355765,
+            "uav_generate_m4": 0.8600149994890671,
+            "vehicle_verify_m4": 0.7976020006026374
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.3976989980146755
+    },
+    {
+        "experiment_id": 13,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04955199983669445,
+            "uav_verify_vehicle": 0.4903110002487665,
+            "uav_generate_m2": 0.05313700057740789,
+            "rsu_verify_uav": 0.05495999903359916,
+            "rsu_generate_m3": 0.752015001125983,
+            "uav_generate_m4": 0.7280939989868784,
+            "vehicle_verify_m4": 0.7721230012975866
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.900192001106916
+    },
+    {
+        "experiment_id": 14,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.0461390009149909,
+            "uav_verify_vehicle": 0.45449600111169275,
+            "uav_generate_m2": 0.048272000640281476,
+            "rsu_verify_uav": 0.05305400009092409,
+            "rsu_generate_m3": 0.7696200009377208,
+            "uav_generate_m4": 0.7127260014385683,
+            "vehicle_verify_m4": 0.7329720010602614
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.8172790061944397
+    },
+    {
+        "experiment_id": 15,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04703699960373342,
+            "uav_verify_vehicle": 0.4754349993163487,
+            "uav_generate_m2": 0.05372700070438441,
+            "rsu_verify_uav": 0.06541900074807927,
+            "rsu_generate_m3": 0.7209289997263113,
+            "uav_generate_m4": 0.7129639998311177,
+            "vehicle_verify_m4": 0.7644199995411327
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.8399309994711075
+    },
+    {
+        "experiment_id": 16,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04581699977279641,
+            "uav_verify_vehicle": 0.4473329991014907,
+            "uav_generate_m2": 0.047151999751804397,
+            "rsu_verify_uav": 0.06541400034620892,
+            "rsu_generate_m3": 0.9816970014071558,
+            "uav_generate_m4": 0.7243769996421179,
+            "vehicle_verify_m4": 0.7570660000055796
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.0688560000271536
+    },
+    {
+        "experiment_id": 17,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.05171300108486321,
+            "uav_verify_vehicle": 0.465946999611333,
+            "uav_generate_m2": 0.05103500006953254,
+            "rsu_verify_uav": 0.05794000026071444,
+            "rsu_generate_m3": 0.7191920012701303,
+            "uav_generate_m4": 0.7217919992399402,
+            "vehicle_verify_m4": 0.7256919998326339
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.7933110013691476
+    },
+    {
+        "experiment_id": 18,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.045913999201729894,
+            "uav_verify_vehicle": 0.47261800136766396,
+            "uav_generate_m2": 0.05095899905427359,
+            "rsu_verify_uav": 0.052568000683095306,
+            "rsu_generate_m3": 0.7366310001089005,
+            "uav_generate_m4": 0.7569299996248446,
+            "vehicle_verify_m4": 0.814092998552951
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.929712998593459
+    },
+    {
+        "experiment_id": 19,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.05603899990092032,
+            "uav_verify_vehicle": 0.4639939998014597,
+            "uav_generate_m2": 0.049030999434762634,
+            "rsu_verify_uav": 0.05338200026017148,
+            "rsu_generate_m3": 0.7417630004056264,
+            "uav_generate_m4": 0.7099590002326295,
+            "vehicle_verify_m4": 0.7206270001915982
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.794795000227168
+    },
+    {
+        "experiment_id": 20,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04398500095703639,
+            "uav_verify_vehicle": 0.47774800077604596,
+            "uav_generate_m2": 0.05594300091615878,
+            "rsu_verify_uav": 0.053777999710291624,
+            "rsu_generate_m3": 0.7469110005331459,
+            "uav_generate_m4": 0.7825669999874663,
+            "vehicle_verify_m4": 0.7961209994391538
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.9570530023192987
+    },
+    {
+        "experiment_id": 21,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.055159000112325884,
+            "uav_verify_vehicle": 0.6351490010274574,
+            "uav_generate_m2": 0.06052000026102178,
+            "rsu_verify_uav": 0.056429000323987566,
+            "rsu_generate_m3": 0.9669959999882849,
+            "uav_generate_m4": 0.8100190007098718,
+            "vehicle_verify_m4": 0.7780610012559919
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.362333003678941
+    },
+    {
+        "experiment_id": 22,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.053870000556344166,
+            "uav_verify_vehicle": 0.5215309993218398,
+            "uav_generate_m2": 0.07310000000870787,
+            "rsu_verify_uav": 0.057658000514493324,
+            "rsu_generate_m3": 0.7816749985067872,
+            "uav_generate_m4": 0.754570000935928,
+            "vehicle_verify_m4": 0.7322419987758622
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.9746459986199625
+    },
+    {
+        "experiment_id": 23,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.045947001126478426,
+            "uav_verify_vehicle": 0.4452360008144751,
+            "uav_generate_m2": 0.048335999963455833,
+            "rsu_verify_uav": 0.051265000365674496,
+            "rsu_generate_m3": 0.749631999497069,
+            "uav_generate_m4": 0.7676449986320222,
+            "vehicle_verify_m4": 0.8141649996105116
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.9222260000096867
+    },
+    {
+        "experiment_id": 24,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.05315300040820148,
+            "uav_verify_vehicle": 0.5480700001498917,
+            "uav_generate_m2": 0.0673909999022726,
+            "rsu_verify_uav": 0.07795300007273909,
+            "rsu_generate_m3": 0.819694001620519,
+            "uav_generate_m4": 0.8875420007825596,
+            "vehicle_verify_m4": 0.9288930014008656
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.382696004337049
+    },
+    {
+        "experiment_id": 25,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.07501000072807074,
+            "uav_verify_vehicle": 0.5926939993514679,
+            "uav_generate_m2": 0.06353599928843323,
+            "rsu_verify_uav": 0.06847199983894825,
+            "rsu_generate_m3": 0.9673869990365347,
+            "uav_generate_m4": 0.9746029991219984,
+            "vehicle_verify_m4": 1.1955480003962293
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.9372499977616826
+    },
+    {
+        "experiment_id": 26,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.053781001042807475,
+            "uav_verify_vehicle": 0.5091010007163277,
+            "uav_generate_m2": 0.05529899863176979,
+            "rsu_verify_uav": 0.06002500049362425,
+            "rsu_generate_m3": 0.758801999836578,
+            "uav_generate_m4": 0.7469400006812066,
+            "vehicle_verify_m4": 0.7552440001745708
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.9391920015768846
+    },
+    {
+        "experiment_id": 27,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.045289998524822295,
+            "uav_verify_vehicle": 0.4414689992700005,
+            "uav_generate_m2": 0.06530100108648185,
+            "rsu_verify_uav": 0.054761001592851244,
+            "rsu_generate_m3": 0.7290249996003695,
+            "uav_generate_m4": 0.6983209987083683,
+            "vehicle_verify_m4": 0.7477229992218781
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.7818899980047718
+    },
+    {
+        "experiment_id": 28,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04388100023788866,
+            "uav_verify_vehicle": 0.4435499995452119,
+            "uav_generate_m2": 0.04627700036508031,
+            "rsu_verify_uav": 0.05066499943495728,
+            "rsu_generate_m3": 0.7467250015906757,
+            "uav_generate_m4": 0.7141250007407507,
+            "vehicle_verify_m4": 0.7309040011023171
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.7761270030168816
+    },
+    {
+        "experiment_id": 29,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04519199865171686,
+            "uav_verify_vehicle": 0.4604319983627647,
+            "uav_generate_m2": 0.050161999752162956,
+            "rsu_verify_uav": 0.052135001169517636,
+            "rsu_generate_m3": 0.7351280000875704,
+            "uav_generate_m4": 0.7310670007427689,
+            "vehicle_verify_m4": 0.7227250007417751
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.7968409995082766
+    },
+    {
+        "experiment_id": 30,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.045000000682193786,
+            "uav_verify_vehicle": 0.437635999332997,
+            "uav_generate_m2": 0.04626299960364122,
+            "rsu_verify_uav": 0.14956300037738401,
+            "rsu_generate_m3": 0.7559120003861608,
+            "uav_generate_m4": 0.7112080002116272,
+            "vehicle_verify_m4": 0.7337879997066921
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.879370000300696
+    },
+    {
+        "experiment_id": 31,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04444499973033089,
+            "uav_verify_vehicle": 0.804197999968892,
+            "uav_generate_m2": 0.08487599916406907,
+            "rsu_verify_uav": 0.06679999933112413,
+            "rsu_generate_m3": 0.853767000080552,
+            "uav_generate_m4": 0.8051370004977798,
+            "vehicle_verify_m4": 0.8181860011973185
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.4774089999700664
+    },
+    {
+        "experiment_id": 32,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.051217999498476274,
+            "uav_verify_vehicle": 0.6032780001987703,
+            "uav_generate_m2": 0.08733400136406999,
+            "rsu_verify_uav": 0.061720000303466804,
+            "rsu_generate_m3": 0.7632350007042987,
+            "uav_generate_m4": 0.7399030000669882,
+            "vehicle_verify_m4": 0.7565179985249415
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.063206000661012
+    },
+    {
+        "experiment_id": 33,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04584399903251324,
+            "uav_verify_vehicle": 0.460111001302721,
+            "uav_generate_m2": 0.049046999265556224,
+            "rsu_verify_uav": 0.05348900049284566,
+            "rsu_generate_m3": 0.7266480006364873,
+            "uav_generate_m4": 0.7264729993039509,
+            "vehicle_verify_m4": 0.9977709996746853
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.0593829997087596
+    },
+    {
+        "experiment_id": 34,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.045198999941931106,
+            "uav_verify_vehicle": 0.47848299982433673,
+            "uav_generate_m2": 0.05374899956223089,
+            "rsu_verify_uav": 0.05865499952051323,
+            "rsu_generate_m3": 0.7280710015038494,
+            "uav_generate_m4": 0.691139000991825,
+            "vehicle_verify_m4": 0.8263600011559902
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.8816560025006765
+    },
+    {
+        "experiment_id": 35,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.0476139994134428,
+            "uav_verify_vehicle": 0.451742000223021,
+            "uav_generate_m2": 0.04900500061921775,
+            "rsu_verify_uav": 0.05335300011211075,
+            "rsu_generate_m3": 0.753504000385874,
+            "uav_generate_m4": 1.1070019991166191,
+            "vehicle_verify_m4": 0.9148919998551719
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.3771119997254573
+    },
+    {
+        "experiment_id": 36,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.046101000407361425,
+            "uav_verify_vehicle": 0.4625140009011375,
+            "uav_generate_m2": 0.05011999928683508,
+            "rsu_verify_uav": 0.05221099854679778,
+            "rsu_generate_m3": 0.7183969992183847,
+            "uav_generate_m4": 0.7190519991127076,
+            "vehicle_verify_m4": 0.7230119990708772
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.7714069965441013
+    },
+    {
+        "experiment_id": 37,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.045152999518904835,
+            "uav_verify_vehicle": 0.5482340002345154,
+            "uav_generate_m2": 0.06167399988044053,
+            "rsu_verify_uav": 0.07294399983948097,
+            "rsu_generate_m3": 0.7626189999427879,
+            "uav_generate_m4": 0.7050519998301752,
+            "vehicle_verify_m4": 0.7466710012522526
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.9423470004985575
+    },
+    {
+        "experiment_id": 38,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04576299943437334,
+            "uav_verify_vehicle": 0.4565720009850338,
+            "uav_generate_m2": 0.04992100002709776,
+            "rsu_verify_uav": 0.052662000598502345,
+            "rsu_generate_m3": 0.7266369993885746,
+            "uav_generate_m4": 0.7260319998749765,
+            "vehicle_verify_m4": 0.7291140009328956
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.786701001241454
+    },
+    {
+        "experiment_id": 39,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.044978998630540445,
+            "uav_verify_vehicle": 0.45485500049835537,
+            "uav_generate_m2": 0.06534899875987321,
+            "rsu_verify_uav": 0.1140020012826426,
+            "rsu_generate_m3": 0.7379149992630119,
+            "uav_generate_m4": 0.7012890000623884,
+            "vehicle_verify_m4": 0.740464000045904
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.858852998542716
+    },
+    {
+        "experiment_id": 40,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04500099930737633,
+            "uav_verify_vehicle": 0.4588009996950859,
+            "uav_generate_m2": 0.048284999138559215,
+            "rsu_verify_uav": 0.052659999710158445,
+            "rsu_generate_m3": 0.727918000848149,
+            "uav_generate_m4": 0.8843739997246303,
+            "vehicle_verify_m4": 0.756438001189963
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.973476999613922
+    },
+    {
+        "experiment_id": 41,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.047606999942217954,
+            "uav_verify_vehicle": 0.4934940006933175,
+            "uav_generate_m2": 0.054895001085242257,
+            "rsu_verify_uav": 0.05477800004882738,
+            "rsu_generate_m3": 0.7611550008732593,
+            "uav_generate_m4": 0.7376769990514731,
+            "vehicle_verify_m4": 0.8121419996314216
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.961748001325759
+    },
+    {
+        "experiment_id": 42,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.047143001211225055,
+            "uav_verify_vehicle": 0.46330400073202327,
+            "uav_generate_m2": 0.055610000345041044,
+            "rsu_verify_uav": 0.05334699926606845,
+            "rsu_generate_m3": 0.8186840004782425,
+            "uav_generate_m4": 0.7613759989908431,
+            "vehicle_verify_m4": 0.860017000377411
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.0594810014008544
+    },
+    {
+        "experiment_id": 43,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04612500015355181,
+            "uav_verify_vehicle": 0.46449100045720115,
+            "uav_generate_m2": 0.05156600127520505,
+            "rsu_verify_uav": 0.05418500040832441,
+            "rsu_generate_m3": 0.7325790011236677,
+            "uav_generate_m4": 0.7243039999593748,
+            "vehicle_verify_m4": 0.8284529994853074
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.9017030028626323
+    },
+    {
+        "experiment_id": 44,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.05118999979458749,
+            "uav_verify_vehicle": 0.49701600073603913,
+            "uav_generate_m2": 0.05496700032381341,
+            "rsu_verify_uav": 0.053804998970008455,
+            "rsu_generate_m3": 0.7243410000228323,
+            "uav_generate_m4": 0.6993769984546816,
+            "vehicle_verify_m4": 0.7459219996235333
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.8266179979254957
+    },
+    {
+        "experiment_id": 45,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.0454399996669963,
+            "uav_verify_vehicle": 0.45983500058355276,
+            "uav_generate_m2": 0.04913100019621197,
+            "rsu_verify_uav": 0.05229099951975513,
+            "rsu_generate_m3": 1.1391009993531043,
+            "uav_generate_m4": 1.2356850002106512,
+            "vehicle_verify_m4": 0.8076260000962066
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.789108999626478
+    },
+    {
+        "experiment_id": 46,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.0585469988436671,
+            "uav_verify_vehicle": 0.4574009999487316,
+            "uav_generate_m2": 0.05051100015407428,
+            "rsu_verify_uav": 0.05294499896990601,
+            "rsu_generate_m3": 0.7249559985211818,
+            "uav_generate_m4": 0.7340850006585242,
+            "vehicle_verify_m4": 0.78377600038948
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.862220997485565
+    },
+    {
+        "experiment_id": 47,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04582000110531226,
+            "uav_verify_vehicle": 0.46917299914639443,
+            "uav_generate_m2": 0.052321000111987814,
+            "rsu_verify_uav": 0.05228500049270224,
+            "rsu_generate_m3": 0.7272660004673526,
+            "uav_generate_m4": 0.6970750000618864,
+            "vehicle_verify_m4": 0.7361110001511406
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.7800510015367763
+    },
+    {
+        "experiment_id": 48,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04562499998428393,
+            "uav_verify_vehicle": 0.44568600060301833,
+            "uav_generate_m2": 0.04803000047104433,
+            "rsu_verify_uav": 0.14296299923444167,
+            "rsu_generate_m3": 0.7712999995419523,
+            "uav_generate_m4": 0.8200789998227265,
+            "vehicle_verify_m4": 0.7377429992629914
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.0114259989204584
+    },
+    {
+        "experiment_id": 49,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04533099854597822,
+            "uav_verify_vehicle": 0.4669209993153345,
+            "uav_generate_m2": 0.050008000471279956,
+            "rsu_verify_uav": 0.05300599877955392,
+            "rsu_generate_m3": 0.7268959998327773,
+            "uav_generate_m4": 0.7006979994912399,
+            "vehicle_verify_m4": 0.752110001485562
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.7949699979217257
+    },
+    {
+        "experiment_id": 50,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.044821999836131,
+            "uav_verify_vehicle": 0.44171100125822704,
+            "uav_generate_m2": 0.04771499880007468,
+            "rsu_verify_uav": 0.053297000704333186,
+            "rsu_generate_m3": 0.9150390014838194,
+            "uav_generate_m4": 0.7536209996032994,
+            "vehicle_verify_m4": 0.7695869990129722
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.025792000698857
+    },
+    {
+        "experiment_id": 51,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04698200064012781,
+            "uav_verify_vehicle": 0.4781340012414148,
+            "uav_generate_m2": 0.05271800000627991,
+            "rsu_verify_uav": 0.05308099935064092,
+            "rsu_generate_m3": 0.734836001356598,
+            "uav_generate_m4": 0.7112590010365238,
+            "vehicle_verify_m4": 0.7224490000226069
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.799459003654192
+    },
+    {
+        "experiment_id": 52,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.044939000872545876,
+            "uav_verify_vehicle": 0.4693080009019468,
+            "uav_generate_m2": 0.051839000661857426,
+            "rsu_verify_uav": 0.05434699960460421,
+            "rsu_generate_m3": 0.7298410000657896,
+            "uav_generate_m4": 0.7100309994712006,
+            "vehicle_verify_m4": 0.7475800011889078
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.8078850027668523
+    },
+    {
+        "experiment_id": 53,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04611300028045662,
+            "uav_verify_vehicle": 0.4552240006887587,
+            "uav_generate_m2": 0.04807499863090925,
+            "rsu_verify_uav": 0.05120399873703718,
+            "rsu_generate_m3": 0.7301940004253993,
+            "uav_generate_m4": 1.0214939993602457,
+            "vehicle_verify_m4": 0.7730249999440275
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.125328998066834
+    },
+    {
+        "experiment_id": 54,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.0677799998811679,
+            "uav_verify_vehicle": 0.4563450002024183,
+            "uav_generate_m2": 0.050476000978960656,
+            "rsu_verify_uav": 0.05222199979471043,
+            "rsu_generate_m3": 0.7476449991372647,
+            "uav_generate_m4": 1.0518090002733516,
+            "vehicle_verify_m4": 0.8777829989412567
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.30405999920913
+    },
+    {
+        "experiment_id": 55,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04987099964637309,
+            "uav_verify_vehicle": 0.5289419987093424,
+            "uav_generate_m2": 0.06252000093809329,
+            "rsu_verify_uav": 0.05830300142406486,
+            "rsu_generate_m3": 1.2205999992147554,
+            "uav_generate_m4": 0.8064239991654176,
+            "vehicle_verify_m4": 0.7672709998587379
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.4939309989567846
+    },
+    {
+        "experiment_id": 56,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04770800114783924,
+            "uav_verify_vehicle": 0.48695700024836697,
+            "uav_generate_m2": 0.17381099860358518,
+            "rsu_verify_uav": 0.05931799933023285,
+            "rsu_generate_m3": 0.7455380000465084,
+            "uav_generate_m4": 0.7590129989694105,
+            "vehicle_verify_m4": 0.7547010009147925
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.0270459992607357
+    },
+    {
+        "experiment_id": 57,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.046875000407453626,
+            "uav_verify_vehicle": 0.4657560002669925,
+            "uav_generate_m2": 0.05010700078855734,
+            "rsu_verify_uav": 0.05299700023897458,
+            "rsu_generate_m3": 0.7417640008497983,
+            "uav_generate_m4": 0.8848249999573454,
+            "vehicle_verify_m4": 0.7874849998188438
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.0298090023279656
+    },
+    {
+        "experiment_id": 58,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.052651001169579104,
+            "uav_verify_vehicle": 0.49798700092651416,
+            "uav_generate_m2": 0.05620299998554401,
+            "rsu_verify_uav": 0.05592799971054774,
+            "rsu_generate_m3": 0.778173000071547,
+            "uav_generate_m4": 0.7641530010005226,
+            "vehicle_verify_m4": 0.7672579995414708
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.9723530024057254
+    },
+    {
+        "experiment_id": 59,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04642100066121202,
+            "uav_verify_vehicle": 0.5150359993422171,
+            "uav_generate_m2": 0.07356899914157111,
+            "rsu_verify_uav": 0.061235999964992516,
+            "rsu_generate_m3": 0.7851990012568422,
+            "uav_generate_m4": 0.7268469998962246,
+            "vehicle_verify_m4": 1.0397869991720654
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.248094999435125
+    },
+    {
+        "experiment_id": 60,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.0489309986733133,
+            "uav_verify_vehicle": 0.5003710011806106,
+            "uav_generate_m2": 0.055533000704599544,
+            "rsu_verify_uav": 0.05351599975256249,
+            "rsu_generate_m3": 0.7244669995998265,
+            "uav_generate_m4": 0.7090689996402944,
+            "vehicle_verify_m4": 0.8753829988563666
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.9672699984075734
+    },
+    {
+        "experiment_id": 61,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.06384400148817804,
+            "uav_verify_vehicle": 0.48417699872516096,
+            "uav_generate_m2": 0.0535849994776072,
+            "rsu_verify_uav": 0.05739900007029064,
+            "rsu_generate_m3": 0.823755999590503,
+            "uav_generate_m4": 0.8748949985601939,
+            "vehicle_verify_m4": 0.7710789996053791
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.128734997517313
+    },
+    {
+        "experiment_id": 62,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.052902998504578136,
+            "uav_verify_vehicle": 0.47644699952797964,
+            "uav_generate_m2": 0.052629000492743216,
+            "rsu_verify_uav": 0.058276000345358625,
+            "rsu_generate_m3": 0.7114079999155365,
+            "uav_generate_m4": 0.7280760000867303,
+            "vehicle_verify_m4": 0.7369260001723887
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.816664999045315
+    },
+    {
+        "experiment_id": 63,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04534899926511571,
+            "uav_verify_vehicle": 0.4605369995260844,
+            "uav_generate_m2": 0.04932299998472445,
+            "rsu_verify_uav": 0.052407998737180606,
+            "rsu_generate_m3": 0.7465870003215969,
+            "uav_generate_m4": 0.6980729995120782,
+            "vehicle_verify_m4": 0.7317830004467396
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.78405999779352
+    },
+    {
+        "experiment_id": 64,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04452199937077239,
+            "uav_verify_vehicle": 0.45715700071014,
+            "uav_generate_m2": 0.04849600009038113,
+            "rsu_verify_uav": 0.05196699930820614,
+            "rsu_generate_m3": 0.7156710016715806,
+            "uav_generate_m4": 0.9046420000231592,
+            "vehicle_verify_m4": 0.7435780007654103
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.9660330019396497
+    },
+    {
+        "experiment_id": 65,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04485600038606208,
+            "uav_verify_vehicle": 0.5059929990238743,
+            "uav_generate_m2": 0.052970999604440294,
+            "rsu_verify_uav": 0.052409999625524506,
+            "rsu_generate_m3": 0.718462999429903,
+            "uav_generate_m4": 0.8362400003534276,
+            "vehicle_verify_m4": 0.7897209998191101
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.000653998242342
+    },
+    {
+        "experiment_id": 66,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.05391200102167204,
+            "uav_verify_vehicle": 0.4708380001829937,
+            "uav_generate_m2": 0.05073899956187233,
+            "rsu_verify_uav": 0.0541219997103326,
+            "rsu_generate_m3": 0.770202999774483,
+            "uav_generate_m4": 0.7402930004900554,
+            "vehicle_verify_m4": 0.7324460002564592
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.8725530009978684
+    },
+    {
+        "experiment_id": 67,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04558899854600895,
+            "uav_verify_vehicle": 0.4528959998424398,
+            "uav_generate_m2": 0.053361000027507544,
+            "rsu_verify_uav": 0.060288999520707875,
+            "rsu_generate_m3": 0.8037949992285576,
+            "uav_generate_m4": 0.7382730000244919,
+            "vehicle_verify_m4": 0.8041359997150721
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.9583389969047857
+    },
+    {
+        "experiment_id": 68,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.05236400102148764,
+            "uav_verify_vehicle": 0.5606300001090858,
+            "uav_generate_m2": 0.061781000113114715,
+            "rsu_verify_uav": 0.06338500134006608,
+            "rsu_generate_m3": 0.9736259999044705,
+            "uav_generate_m4": 0.892637001015828,
+            "vehicle_verify_m4": 0.823337999463547
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.4277610029676
+    },
+    {
+        "experiment_id": 69,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.049701000534696504,
+            "uav_verify_vehicle": 0.4881109998677857,
+            "uav_generate_m2": 0.05150799916009419,
+            "rsu_verify_uav": 0.056707000112510286,
+            "rsu_generate_m3": 1.1697040008584736,
+            "uav_generate_m4": 0.7338750001508743,
+            "vehicle_verify_m4": 0.8068780007306486
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.356484001415083
+    },
+    {
+        "experiment_id": 70,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.13099399984639604,
+            "uav_verify_vehicle": 0.8889970013115089,
+            "uav_generate_m2": 0.1583399989613099,
+            "rsu_verify_uav": 0.08438599979854189,
+            "rsu_generate_m3": 0.7860420009819791,
+            "uav_generate_m4": 0.7562499995401595,
+            "vehicle_verify_m4": 0.8089189996098867
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.613928000049782
+    },
+    {
+        "experiment_id": 71,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.05396899905463215,
+            "uav_verify_vehicle": 0.576446000195574,
+            "uav_generate_m2": 0.06314099846349563,
+            "rsu_verify_uav": 0.05825999869557563,
+            "rsu_generate_m3": 0.8279039993794868,
+            "uav_generate_m4": 0.8494739995512646,
+            "vehicle_verify_m4": 0.9380030005559092
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.367196995895938
+    },
+    {
+        "experiment_id": 72,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.06392599971150048,
+            "uav_verify_vehicle": 0.6420800000341842,
+            "uav_generate_m2": 0.06957100049476139,
+            "rsu_verify_uav": 0.06905699956405442,
+            "rsu_generate_m3": 0.9774009995453525,
+            "uav_generate_m4": 1.049656000759569,
+            "vehicle_verify_m4": 0.9914269994624192
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.863117999571841
+    },
+    {
+        "experiment_id": 73,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.06507599937322084,
+            "uav_verify_vehicle": 0.6442360008804826,
+            "uav_generate_m2": 0.09003400009532925,
+            "rsu_verify_uav": 0.0732059997972101,
+            "rsu_generate_m3": 1.3301689996296773,
+            "uav_generate_m4": 1.0148530000151368,
+            "vehicle_verify_m4": 0.9905009992507985
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 4.208074999041855
+    },
+    {
+        "experiment_id": 74,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.06165000013425015,
+            "uav_verify_vehicle": 0.647462000415544,
+            "uav_generate_m2": 0.07333499888773076,
+            "rsu_verify_uav": 0.07255399941641372,
+            "rsu_generate_m3": 0.9715569995023543,
+            "uav_generate_m4": 1.092055999833974,
+            "vehicle_verify_m4": 0.973473999692942
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.892087997883209
+    },
+    {
+        "experiment_id": 75,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.05724499897041824,
+            "uav_verify_vehicle": 0.5716289997508284,
+            "uav_generate_m2": 0.06198499977472238,
+            "rsu_verify_uav": 0.0644490010017762,
+            "rsu_generate_m3": 0.8277529996121302,
+            "uav_generate_m4": 0.7827649988030316,
+            "vehicle_verify_m4": 0.7508769995183684
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.1167029974312754
+    },
+    {
+        "experiment_id": 76,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.044695001633954234,
+            "uav_verify_vehicle": 0.45803400098520797,
+            "uav_generate_m2": 0.05156199949851725,
+            "rsu_verify_uav": 0.05740500091633294,
+            "rsu_generate_m3": 0.7632750002812827,
+            "uav_generate_m4": 0.7037729992589448,
+            "vehicle_verify_m4": 0.7475080001313472
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.826252002705587
+    },
+    {
+        "experiment_id": 77,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04460300078790169,
+            "uav_verify_vehicle": 0.4532869988906896,
+            "uav_generate_m2": 0.048390998927061446,
+            "rsu_verify_uav": 0.05141200017533265,
+            "rsu_generate_m3": 0.7280249992618337,
+            "uav_generate_m4": 0.7618439994985238,
+            "vehicle_verify_m4": 0.7358340008067898
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.8233959983481327
+    },
+    {
+        "experiment_id": 78,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04466500104172155,
+            "uav_verify_vehicle": 0.47824600005696993,
+            "uav_generate_m2": 0.049874000978888944,
+            "rsu_verify_uav": 0.05195700032345485,
+            "rsu_generate_m3": 0.7194859990704572,
+            "uav_generate_m4": 0.6963069990888471,
+            "vehicle_verify_m4": 0.7489970012102276
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.789532001770567
+    },
+    {
+        "experiment_id": 79,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04446499951882288,
+            "uav_verify_vehicle": 0.4552219998004148,
+            "uav_generate_m2": 0.04835499930777587,
+            "rsu_verify_uav": 0.05284300095809158,
+            "rsu_generate_m3": 0.8163959992089076,
+            "uav_generate_m4": 0.9044480011652922,
+            "vehicle_verify_m4": 0.8040909997362178
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.1258199996955227
+    },
+    {
+        "experiment_id": 80,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.08012299986148719,
+            "uav_verify_vehicle": 0.6783339995308779,
+            "uav_generate_m2": 0.0842160006868653,
+            "rsu_verify_uav": 0.06949400085431989,
+            "rsu_generate_m3": 0.7547679997514933,
+            "uav_generate_m4": 0.7431720005115494,
+            "vehicle_verify_m4": 0.7304850005311891
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.140592001727782
+    },
+    {
+        "experiment_id": 81,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.050688999181147665,
+            "uav_verify_vehicle": 0.4542090009636013,
+            "uav_generate_m2": 0.07326800005102996,
+            "rsu_verify_uav": 0.05539499943552073,
+            "rsu_generate_m3": 0.7380269998975564,
+            "uav_generate_m4": 0.738022999939858,
+            "vehicle_verify_m4": 0.7399189998977818
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.8495299993664958
+    },
+    {
+        "experiment_id": 82,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04625799920177087,
+            "uav_verify_vehicle": 0.44558700028574094,
+            "uav_generate_m2": 0.04745899968838785,
+            "rsu_verify_uav": 0.05168999996385537,
+            "rsu_generate_m3": 0.7293689996004105,
+            "uav_generate_m4": 0.9113489995797863,
+            "vehicle_verify_m4": 0.7490030002372805
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.9807149985572323
+    },
+    {
+        "experiment_id": 83,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.05018599949835334,
+            "uav_verify_vehicle": 0.4872619992966065,
+            "uav_generate_m2": 0.06540399954246823,
+            "rsu_verify_uav": 0.05578200034506153,
+            "rsu_generate_m3": 0.7426780011883238,
+            "uav_generate_m4": 0.7488519986509345,
+            "vehicle_verify_m4": 0.7918920000520302
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.942055998573778
+    },
+    {
+        "experiment_id": 84,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04473999979381915,
+            "uav_verify_vehicle": 0.46151899914548267,
+            "uav_generate_m2": 0.0507200002175523,
+            "rsu_verify_uav": 0.05200399937166367,
+            "rsu_generate_m3": 0.7444590009981766,
+            "uav_generate_m4": 0.7105780005076667,
+            "vehicle_verify_m4": 0.7616580005560536
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.8256780005904147
+    },
+    {
+        "experiment_id": 85,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.045013999624643475,
+            "uav_verify_vehicle": 0.45888500062574167,
+            "uav_generate_m2": 0.0500980004289886,
+            "rsu_verify_uav": 0.05184900146559812,
+            "rsu_generate_m3": 0.7428179997077677,
+            "uav_generate_m4": 0.8077570000750711,
+            "vehicle_verify_m4": 0.8689349997439422
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.025356001671753
+    },
+    {
+        "experiment_id": 86,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.05333599983714521,
+            "uav_verify_vehicle": 0.5890630000067176,
+            "uav_generate_m2": 0.0682360005157534,
+            "rsu_verify_uav": 0.06813099935243372,
+            "rsu_generate_m3": 0.9122719984588912,
+            "uav_generate_m4": 0.8516420002706582,
+            "vehicle_verify_m4": 0.8588149994466221
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.4014949978882214
+    },
+    {
+        "experiment_id": 87,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.049451000450062566,
+            "uav_verify_vehicle": 0.8896149993233848,
+            "uav_generate_m2": 0.08290900041174609,
+            "rsu_verify_uav": 0.07446999916282948,
+            "rsu_generate_m3": 0.7934730001579737,
+            "uav_generate_m4": 0.805568000942003,
+            "vehicle_verify_m4": 0.9258350000891369
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.6213210005371366
+    },
+    {
+        "experiment_id": 88,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.061701999584329315,
+            "uav_verify_vehicle": 0.6909839994477807,
+            "uav_generate_m2": 0.07113299943739548,
+            "rsu_verify_uav": 0.07161199937399942,
+            "rsu_generate_m3": 0.9997239994845586,
+            "uav_generate_m4": 0.9452560007048305,
+            "vehicle_verify_m4": 0.9932729990396183
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.8336839970725123
+    },
+    {
+        "experiment_id": 89,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.05909700121264905,
+            "uav_verify_vehicle": 0.6250389997148886,
+            "uav_generate_m2": 0.07135399937396869,
+            "rsu_verify_uav": 0.0756109984649811,
+            "rsu_generate_m3": 1.0093469991261372,
+            "uav_generate_m4": 1.0818659993674373,
+            "vehicle_verify_m4": 1.5392099994642194
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 4.4615239967242815
+    },
+    {
+        "experiment_id": 90,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.06401199971151073,
+            "uav_verify_vehicle": 0.6382269984896993,
+            "uav_generate_m2": 0.08238000009441748,
+            "rsu_verify_uav": 0.07499999992433004,
+            "rsu_generate_m3": 1.0408509988337755,
+            "uav_generate_m4": 1.2114649998693494,
+            "vehicle_verify_m4": 0.8939199997257674
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 4.00585499664885
+    },
+    {
+        "experiment_id": 91,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.05151200093678199,
+            "uav_verify_vehicle": 0.5062149994046194,
+            "uav_generate_m2": 0.05479500032379292,
+            "rsu_verify_uav": 0.05704499926650897,
+            "rsu_generate_m3": 0.8511300002282951,
+            "uav_generate_m4": 0.8737419993849471,
+            "vehicle_verify_m4": 0.9769030002644286
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.371341999809374
+    },
+    {
+        "experiment_id": 92,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.0590110012126388,
+            "uav_verify_vehicle": 0.6090630013204645,
+            "uav_generate_m2": 0.06518100053654052,
+            "rsu_verify_uav": 0.07157199979701545,
+            "rsu_generate_m3": 1.2575279997690814,
+            "uav_generate_m4": 1.0209019983449252,
+            "vehicle_verify_m4": 0.9547910012770444
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 4.03804800225771
+    },
+    {
+        "experiment_id": 93,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.05715400038752705,
+            "uav_verify_vehicle": 0.5974590003461344,
+            "uav_generate_m2": 0.0631219991191756,
+            "rsu_verify_uav": 0.06384300104400609,
+            "rsu_generate_m3": 0.8420530011790106,
+            "uav_generate_m4": 0.7833649997337488,
+            "vehicle_verify_m4": 0.7643539993296145
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.171350001139217
+    },
+    {
+        "experiment_id": 94,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.044483998863142915,
+            "uav_verify_vehicle": 0.444100998720387,
+            "uav_generate_m2": 0.05049199899076484,
+            "rsu_verify_uav": 0.05600399890681729,
+            "rsu_generate_m3": 0.7464990012522321,
+            "uav_generate_m4": 0.7080300001689466,
+            "vehicle_verify_m4": 1.0896709991357056
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.1392809960379964
+    },
+    {
+        "experiment_id": 95,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04682700091507286,
+            "uav_verify_vehicle": 0.47261399959097616,
+            "uav_generate_m2": 0.0523470007465221,
+            "rsu_verify_uav": 0.05468199924507644,
+            "rsu_generate_m3": 0.7567530010419432,
+            "uav_generate_m4": 0.7890159995440627,
+            "vehicle_verify_m4": 0.7341580003412673
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.9063970014249207
+    },
+    {
+        "experiment_id": 96,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.0453649990959093,
+            "uav_verify_vehicle": 0.5007999989175005,
+            "uav_generate_m2": 0.05504000000655651,
+            "rsu_verify_uav": 0.05857299947820138,
+            "rsu_generate_m3": 0.8279749999928754,
+            "uav_generate_m4": 0.8482029988954309,
+            "vehicle_verify_m4": 0.870445999680669
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.206401996067143
+    },
+    {
+        "experiment_id": 97,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.0499399993714178,
+            "uav_verify_vehicle": 0.49210099859919865,
+            "uav_generate_m2": 0.05186700036574621,
+            "rsu_verify_uav": 0.05721100023947656,
+            "rsu_generate_m3": 0.7868590000725817,
+            "uav_generate_m4": 0.7144920000428101,
+            "vehicle_verify_m4": 0.7238500002131332
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.876319998904364
+    },
+    {
+        "experiment_id": 98,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.04604599962476641,
+            "uav_verify_vehicle": 0.46532000123988837,
+            "uav_generate_m2": 0.04904500019620173,
+            "rsu_verify_uav": 0.0527259999216767,
+            "rsu_generate_m3": 0.7302599988179281,
+            "uav_generate_m4": 0.7085279994498705,
+            "vehicle_verify_m4": 0.7534150008723373
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.805340000122669
+    },
+    {
+        "experiment_id": 99,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.045667000449611805,
+            "uav_verify_vehicle": 0.4445569993549725,
+            "uav_generate_m2": 0.0468359994556522,
+            "rsu_verify_uav": 0.05174200123292394,
+            "rsu_generate_m3": 0.7487530001526466,
+            "uav_generate_m4": 0.7041000008030096,
+            "vehicle_verify_m4": 0.9552400006214157
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 2.9968950020702323
+    },
+    {
+        "experiment_id": 100,
+        "success": true,
+        "session_key_match": true,
+        "timings_ms": {
+            "vehicle_generate_m1": 0.05563100057770498,
+            "uav_verify_vehicle": 0.48412400064989924,
+            "uav_generate_m2": 0.05095899905427359,
+            "rsu_verify_uav": 0.05482400047185365,
+            "rsu_generate_m3": 0.8118540008581476,
+            "uav_generate_m4": 0.7734099999652244,
+            "vehicle_verify_m4": 0.7827579993318068
+        },
+        "message_sizes_bytes": {
+            "M1": 105,
+            "M2": 138,
+            "M3": 106,
+            "M4": 106
+        },
+        "total_crypto_computation_ms": 3.0135600009089103
+    }
+]

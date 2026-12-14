@@ -15,6 +15,8 @@ from umape_corrected import (
     ProtocolOrchestrator,
 )
 
+from umape_compact_serialization import UMAPECompactSerializer
+
 OUTPUT = ROOT / "ns3_integration" / "results"
 OUTPUT.mkdir(parents=True, exist_ok=True)
 
@@ -111,12 +113,17 @@ def run_experiment(experiment_id):
     assert success
     assert m4_state["session_key"] == vehicle_key
 
+    protocol_messages = {
+        "M1": m1,
+        "M2": m2,
+        "M3": m3,
+        "M4": m4,
+    }
+
+    # Measure the exact serialized application payload, including T1-T4.
     message_sizes = {
-        "M1": len(m1["AV1"]) + len(m1["AV2"]) + len(m1["AV3"]),
-        "M2": len(m2["AV1"]) + len(m2["AU1"]) +
-              len(m2["AU2"]) + len(m2["AU3"]),
-        "M3": len(m3["AR1"]) + len(m3["AR3"]) + len(m3["AR4"]),
-        "M4": len(m4["AR1"]) + len(m4["AU1"]) + len(m4["AU4"]),
+        name: len(UMAPECompactSerializer.pack(name, message))
+        for name, message in protocol_messages.items()
     }
 
     result = {
@@ -135,7 +142,7 @@ def main():
 
     results = []
 
-    for i in range(1, 11):
+    for i in range(1, 101):
         result = run_experiment(i)
         results.append(result)
 
@@ -145,7 +152,7 @@ def main():
             f"Crypto={result['total_crypto_computation_ms']:.3f} ms"
         )
 
-    csv_file = OUTPUT / "umape_baseline.csv"
+    csv_file = OUTPUT / "umape_baseline_compact_sizes.csv"
 
     with open(csv_file, "w", newline="") as f:
 
@@ -179,7 +186,7 @@ def main():
                 "M4_bytes": r["message_sizes_bytes"]["M4"],
             })
 
-    with open(OUTPUT / "umape_baseline.json", "w") as f:
+    with open(OUTPUT / "umape_baseline_compact_sizes.json", "w") as f:
         json.dump(results, f, indent=4)
 
     print("\nBaseline experiments completed.")

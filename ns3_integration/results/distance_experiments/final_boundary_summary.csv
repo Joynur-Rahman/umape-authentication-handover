@@ -1,0 +1,16 @@
+distance_m,rng_run,exit_code,messages_tx,messages_rx,pdr_percent,authentication,key_agreement,auth_latency_ms,phy_drops,preamble_failures,min_observed_rssi_dbm,socket_errno,log_file
+68,101,0,4,4,100,SUCCESS,YES,26.8907,0,0,-85.6324,N/A,/home/joynur-rahman/umape_implementation/ns3_integration/results/distance_experiments/final_boundary_68m_run101.log
+68,102,0,4,4,100,SUCCESS,YES,22.9307,0,0,-85.6324,N/A,/home/joynur-rahman/umape_implementation/ns3_integration/results/distance_experiments/final_boundary_68m_run102.log
+68,103,0,4,4,100,SUCCESS,YES,27.1507,0,0,-85.6324,N/A,/home/joynur-rahman/umape_implementation/ns3_integration/results/distance_experiments/final_boundary_68m_run103.log
+68,104,0,4,4,100,SUCCESS,YES,28.1307,0,0,-85.6324,N/A,/home/joynur-rahman/umape_implementation/ns3_integration/results/distance_experiments/final_boundary_68m_run104.log
+68,105,0,4,4,100,SUCCESS,YES,26.7107,0,0,-85.6324,N/A,/home/joynur-rahman/umape_implementation/ns3_integration/results/distance_experiments/final_boundary_68m_run105.log
+69,101,0,4,4,100,SUCCESS,YES,24.8908,0,0,-85.8226,N/A,/home/joynur-rahman/umape_implementation/ns3_integration/results/distance_experiments/final_boundary_69m_run101.log
+69,102,0,4,4,100,SUCCESS,YES,22.9308,0,0,-85.8226,N/A,/home/joynur-rahman/umape_implementation/ns3_integration/results/distance_experiments/final_boundary_69m_run102.log
+69,103,0,4,4,100,SUCCESS,YES,30.1508,0,0,-85.8226,N/A,/home/joynur-rahman/umape_implementation/ns3_integration/results/distance_experiments/final_boundary_69m_run103.log
+69,104,0,4,4,100,SUCCESS,YES,32.1308,0,0,-85.8226,N/A,/home/joynur-rahman/umape_implementation/ns3_integration/results/distance_experiments/final_boundary_69m_run104.log
+69,105,0,4,4,100,SUCCESS,YES,27.7108,0,0,-85.8226,N/A,/home/joynur-rahman/umape_implementation/ns3_integration/results/distance_experiments/final_boundary_69m_run105.log
+70,101,250,N/A,N/A,N/A,N/A,N/A,N/A,36,36,N/A,10,/home/joynur-rahman/umape_implementation/ns3_integration/results/distance_experiments/final_boundary_70m_run101.log
+70,102,250,N/A,N/A,N/A,N/A,N/A,N/A,36,36,N/A,10,/home/joynur-rahman/umape_implementation/ns3_integration/results/distance_experiments/final_boundary_70m_run102.log
+70,103,250,N/A,N/A,N/A,N/A,N/A,N/A,36,36,N/A,10,/home/joynur-rahman/umape_implementation/ns3_integration/results/distance_experiments/final_boundary_70m_run103.log
+70,104,250,N/A,N/A,N/A,N/A,N/A,N/A,36,36,N/A,10,/home/joynur-rahman/umape_implementation/ns3_integration/results/distance_experiments/final_boundary_70m_run104.log
+70,105,250,N/A,N/A,N/A,N/A,N/A,N/A,36,35,N/A,10,/home/joynur-rahman/umape_implementation/ns3_integration/results/distance_experiments/final_boundary_70m_run105.log

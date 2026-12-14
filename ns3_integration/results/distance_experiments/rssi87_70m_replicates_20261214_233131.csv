@@ -1,0 +1,6 @@
+distance_m,minimum_rssi_dbm,rng_run,exit_code,messages_tx,messages_rx,pdr_percent,authentication,key_agreement,auth_latency_ms,phy_drops,preamble_failures,socket_errno,log_file
+70,-87,101,0,4,4,100,SUCCESS,YES,26.8908,0,0,N/A,/home/joynur-rahman/umape_implementation/ns3_integration/results/distance_experiments/rssi87_70m_run101_20261214_233131.log
+70,-87,102,0,4,4,100,SUCCESS,YES,24.9308,0,0,N/A,/home/joynur-rahman/umape_implementation/ns3_integration/results/distance_experiments/rssi87_70m_run102_20261214_233131.log
+70,-87,103,0,4,4,100,SUCCESS,YES,27.1508,0,0,N/A,/home/joynur-rahman/umape_implementation/ns3_integration/results/distance_experiments/rssi87_70m_run103_20261214_233131.log
+70,-87,104,0,4,4,100,SUCCESS,YES,29.1308,0,0,N/A,/home/joynur-rahman/umape_implementation/ns3_integration/results/distance_experiments/rssi87_70m_run104_20261214_233131.log
+70,-87,105,0,4,4,100,SUCCESS,YES,25.7108,0,0,N/A,/home/joynur-rahman/umape_implementation/ns3_integration/results/distance_experiments/rssi87_70m_run105_20261214_233131.log
