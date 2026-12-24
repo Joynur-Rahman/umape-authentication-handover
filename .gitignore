@@ -57,3 +57,5 @@ dist/
 
 # Generated simulation logs
 ns3_integration/results/repeated_runs/logs/
+
+.venv/
