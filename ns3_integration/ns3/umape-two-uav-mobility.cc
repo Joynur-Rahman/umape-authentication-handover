@@ -77,19 +77,32 @@ class UMAPECoordinator : public Application
 public:
     void Setup(
         Ptr<Node> vehicle,
-        Ptr<Node> uav,
-        Ptr<Node> rsu,
+        Ptr<Node> uav1,
+        Ptr<Node> rsu1,
+        Ptr<Node> uav2,
+        Ptr<Node> rsu2,
         Ipv4Address vehicleAddress,
-        Ipv4Address uavAddress,
-        Ipv4Address rsuAddress)
+        Ipv4Address uav1Address,
+        Ipv4Address rsu1Address,
+        Ipv4Address uav2Address,
+        Ipv4Address rsu2Address)
     {
         m_vehicle = vehicle;
-        m_uav = uav;
-        m_rsu = rsu;
+
+        // Preserve existing UAV-1 authentication references.
+        m_uav = uav1;
+        m_rsu = rsu1;
+
+        // Add target UAV and its associated RSU.
+        m_uav2 = uav2;
+        m_rsu2 = rsu2;
 
         m_vehicleAddress = vehicleAddress;
-        m_uavAddress = uavAddress;
-        m_rsuAddress = rsuAddress;
+        m_uavAddress = uav1Address;
+        m_rsuAddress = rsu1Address;
+
+        m_uav2Address = uav2Address;
+        m_rsu2Address = rsu2Address;
     }
 
 private:
@@ -97,20 +110,33 @@ private:
     Ptr<Node> m_vehicle;
     Ptr<Node> m_uav;
     Ptr<Node> m_rsu;
+    Ptr<Node> m_uav2;
+    Ptr<Node> m_rsu2;
 
     Ipv4Address m_vehicleAddress;
     Ipv4Address m_uavAddress;
     Ipv4Address m_rsuAddress;
+    Ipv4Address m_uav2Address;
+    Ipv4Address m_rsu2Address;
 
     Ptr<Socket> m_vehicleRx;
     Ptr<Socket> m_uavRxM1;
     Ptr<Socket> m_uavRxM3;
     Ptr<Socket> m_rsuRx;
 
+    Ptr<Socket> m_uav2RxM1;
+    Ptr<Socket> m_uav2RxM3;
+    Ptr<Socket> m_rsu2Rx;
+
     Ptr<Socket> m_vehicleTx;
     Ptr<Socket> m_uavTxRSU;
     Ptr<Socket> m_uavTxVehicle;
     Ptr<Socket> m_rsuTx;
+
+    Ptr<Socket> m_vehicleTxUav2;
+    Ptr<Socket> m_uav2TxRSU;
+    Ptr<Socket> m_uav2TxVehicle;
+    Ptr<Socket> m_rsu2Tx;
 
     UmapeWorkerClient m_worker;
 
@@ -134,6 +160,14 @@ private:
     bool m_failed = false;
 
     uint32_t m_totalBytes = 0;
+
+    // Active authentication session: 1 = UAV-1, 2 = UAV-2.
+    uint32_t m_activeSession = 1;
+
+    std::string SessionKey(const std::string& name) const
+    {
+        return "S" + std::to_string(m_activeSession) + "_" + name;
+    }
 
     void StartApplication() override
     {
@@ -260,17 +294,93 @@ private:
             InetSocketAddress(m_uavAddress, 9003)
         );
 
-        m_stats["M1"].sender = "Vehicle";
-        m_stats["M1"].receiver = "UAV";
+        // UAV-2 receives M1.
+        m_uav2RxM1 = Socket::CreateSocket(
+            m_uav2,
+            UdpSocketFactory::GetTypeId()
+        );
 
-        m_stats["M2"].sender = "UAV";
-        m_stats["M2"].receiver = "RSU";
+        if (m_uav2RxM1->Bind(
+                InetSocketAddress(Ipv4Address::GetAny(), 9001)) != 0)
+        {
+            NS_FATAL_ERROR("UAV-2 M1 receiver bind failed");
+        }
 
-        m_stats["M3"].sender = "RSU";
-        m_stats["M3"].receiver = "UAV";
+        m_uav2RxM1->SetRecvCallback(
+            MakeCallback(&UMAPECoordinator::ReceiveM1, this)
+        );
 
-        m_stats["M4"].sender = "UAV";
-        m_stats["M4"].receiver = "Vehicle";
+        // UAV-2 receives M3.
+        m_uav2RxM3 = Socket::CreateSocket(
+            m_uav2,
+            UdpSocketFactory::GetTypeId()
+        );
+
+        if (m_uav2RxM3->Bind(
+                InetSocketAddress(Ipv4Address::GetAny(), 9003)) != 0)
+        {
+            NS_FATAL_ERROR("UAV-2 M3 receiver bind failed");
+        }
+
+        m_uav2RxM3->SetRecvCallback(
+            MakeCallback(&UMAPECoordinator::ReceiveM3, this)
+        );
+
+        // RSU-2 receives M2.
+        m_rsu2Rx = Socket::CreateSocket(
+            m_rsu2,
+            UdpSocketFactory::GetTypeId()
+        );
+
+        if (m_rsu2Rx->Bind(
+                InetSocketAddress(Ipv4Address::GetAny(), 9002)) != 0)
+        {
+            NS_FATAL_ERROR("RSU-2 receiver bind failed");
+        }
+
+        m_rsu2Rx->SetRecvCallback(
+            MakeCallback(&UMAPECoordinator::ReceiveM2, this)
+        );
+
+        // Vehicle -> UAV-2.
+        m_vehicleTxUav2 = Socket::CreateSocket(
+            m_vehicle,
+            UdpSocketFactory::GetTypeId()
+        );
+
+        m_vehicleTxUav2->Connect(
+            InetSocketAddress(m_uav2Address, 9001)
+        );
+
+        // UAV-2 -> RSU-2.
+        m_uav2TxRSU = Socket::CreateSocket(
+            m_uav2,
+            UdpSocketFactory::GetTypeId()
+        );
+
+        m_uav2TxRSU->Connect(
+            InetSocketAddress(m_rsu2Address, 9002)
+        );
+
+        // UAV-2 -> Vehicle.
+        m_uav2TxVehicle = Socket::CreateSocket(
+            m_uav2,
+            UdpSocketFactory::GetTypeId()
+        );
+
+        m_uav2TxVehicle->Connect(
+            InetSocketAddress(m_vehicleAddress, 9004)
+        );
+
+        // RSU-2 -> UAV-2.
+        m_rsu2Tx = Socket::CreateSocket(
+            m_rsu2,
+            UdpSocketFactory::GetTypeId()
+        );
+
+        m_rsu2Tx->Connect(
+            InetSocketAddress(m_uav2Address, 9003)
+        );
 
         // Allow OLSR to establish routes before authentication.
         Simulator::Schedule(
@@ -289,10 +399,19 @@ private:
         CloseSocket(m_uavRxM3);
         CloseSocket(m_rsuRx);
 
+        CloseSocket(m_uav2RxM1);
+        CloseSocket(m_uav2RxM3);
+        CloseSocket(m_rsu2Rx);
+
         CloseSocket(m_vehicleTx);
         CloseSocket(m_uavTxRSU);
         CloseSocket(m_uavTxVehicle);
         CloseSocket(m_rsuTx);
+
+        CloseSocket(m_vehicleTxUav2);
+        CloseSocket(m_uav2TxRSU);
+        CloseSocket(m_uav2TxVehicle);
+        CloseSocket(m_rsu2Tx);
     }
 
     void CloseSocket(Ptr<Socket>& socket)
@@ -352,8 +471,8 @@ private:
                     response, "payload")
             );
 
-            m_processingTimes["START"] = cryptoMs;
-            m_workerRoundTripTimes["START"] = workerMs;
+            m_processingTimes[SessionKey("START")] = cryptoMs;
+            m_workerRoundTripTimes[SessionKey("START")] = workerMs;
 
              m_totalCryptoProcessingMs += cryptoMs;
              m_totalWorkerRoundTripMs += workerMs;
@@ -424,13 +543,40 @@ private:
 	    );
 	}
 
-        m_stats[name].sent = true;
-        m_stats[name].size = payload.size();
+        const std::string key = SessionKey(name);
+        StageStats& stage = m_stats[key];
 
-        m_sendTimes[name] = Simulator::Now();
+        stage.sent = true;
+        stage.size = payload.size();
+
+        const std::string uavName =
+            (m_activeSession == 1) ? "UAV-1" : "UAV-2";
+        const std::string rsuName =
+            (m_activeSession == 1) ? "RSU-1" : "RSU-2";
 
         if (name == "M1")
+        {
+            stage.sender = "Vehicle";
+            stage.receiver = uavName;
             m_firstSend = Simulator::Now();
+        }
+        else if (name == "M2")
+        {
+            stage.sender = uavName;
+            stage.receiver = rsuName;
+        }
+        else if (name == "M3")
+        {
+            stage.sender = rsuName;
+            stage.receiver = uavName;
+        }
+        else if (name == "M4")
+        {
+            stage.sender = uavName;
+            stage.receiver = "Vehicle";
+        }
+
+        m_sendTimes[key] = Simulator::Now();
 
         std::cout
             << "\n[SENT] " << name
@@ -462,10 +608,12 @@ private:
 
     void RecordReception(const std::string& name, uint32_t size)
     {
-        m_stats[name].received = true;
+        const std::string key = SessionKey(name);
 
-        m_stats[name].delayMs =
-            (Simulator::Now() - m_sendTimes[name]).GetSeconds()
+        m_stats[key].received = true;
+
+        m_stats[key].delayMs =
+            (Simulator::Now() - m_sendTimes.at(key)).GetSeconds()
             * 1000.0;
 
         m_lastReceive = Simulator::Now();
@@ -475,7 +623,7 @@ private:
             << "\n[RECEIVED] " << name
             << " | " << size << " bytes"
             << " | Network delay: "
-            << m_stats[name].delayMs << " ms\n";
+            << m_stats[key].delayMs << " ms\n";
     }
 
     void ProcessMessage(
@@ -544,8 +692,10 @@ private:
                     response, "processing_ms"
                 );
 
-            m_processingTimes[operation] = cryptoMs;
-            m_workerRoundTripTimes[operation] = processingMs;
+            const std::string metricKey = SessionKey(operation);
+
+            m_processingTimes[metricKey] = cryptoMs;
+            m_workerRoundTripTimes[metricKey] = processingMs;
 
             m_totalCryptoProcessingMs += cryptoMs;
             m_totalWorkerRoundTripMs += processingMs;
@@ -572,25 +722,34 @@ private:
 
     void ReceiveM1(Ptr<Socket> socket)
     {
+        Ptr<Socket> nextSocket =
+            (socket == m_uav2RxM1) ? m_uav2TxRSU : m_uavTxRSU;
+
         ProcessMessage(
             "RECEIVE_M1", "M2", "M2",
-            m_uavTxRSU, "M1", socket
+            nextSocket, "M1", socket
         );
     }
 
     void ReceiveM2(Ptr<Socket> socket)
     {
+        Ptr<Socket> nextSocket =
+            (socket == m_rsu2Rx) ? m_rsu2Tx : m_rsuTx;
+
         ProcessMessage(
             "RECEIVE_M2", "M3", "M3",
-            m_rsuTx, "M2", socket
+            nextSocket, "M2", socket
         );
     }
 
     void ReceiveM3(Ptr<Socket> socket)
     {
+        Ptr<Socket> nextSocket =
+            (socket == m_uav2RxM3) ? m_uav2TxVehicle : m_uavTxVehicle;
+
         ProcessMessage(
             "RECEIVE_M3", "M4", "M4",
-            m_uavTxVehicle, "M3", socket
+            nextSocket, "M3", socket
         );
     }
 
@@ -649,8 +808,8 @@ private:
                     response, "processing_ms"
                 );
 
-            m_processingTimes["RECEIVE_M4"] = cryptoMs;
-            m_workerRoundTripTimes["RECEIVE_M4"] = workerMs;
+            m_processingTimes[SessionKey("RECEIVE_M4")] = cryptoMs;
+            m_workerRoundTripTimes[SessionKey("RECEIVE_M4")] = workerMs;
 
             m_totalCryptoProcessingMs += cryptoMs;
             m_totalWorkerRoundTripMs += workerMs;
@@ -1072,9 +1231,13 @@ int main(int argc, char* argv[])
         vehicle,
         uav1,
         rsu1,
+        uav2,
+        rsu2,
         vehicleAddress,
         uav1Address,
-        rsu1Address
+        rsu1Address,
+        uav2Address,
+        rsu2Address
     );
 
     vehicle->AddApplication(coordinator);
