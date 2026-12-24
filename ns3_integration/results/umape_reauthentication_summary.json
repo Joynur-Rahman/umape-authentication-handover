@@ -1,0 +1,28 @@
+{
+    "experiment": "UMAPE full UAV-to-UAV re-authentication",
+    "runs": 100,
+    "python_version": "3.14.8",
+    "git_commit": "39b14b3863068890837c1cb852b0d03cd0c917f2",
+    "timing_definition": "Local Python protocol execution from M1 generation through successful M4 verification. Excludes network transmission, setup and registration.",
+    "initial_authentication": {
+        "mean_ms": 3.11023686,
+        "median_ms": 2.9261595,
+        "std_dev_ms": 0.4475668422495039,
+        "min_ms": 2.726935,
+        "max_ms": 4.948454,
+        "p95_ms": 3.911219
+    },
+    "full_reauthentication": {
+        "mean_ms": 3.0961256,
+        "median_ms": 2.9352665,
+        "std_dev_ms": 0.4343550392238956,
+        "min_ms": 2.725118,
+        "max_ms": 5.032997,
+        "p95_ms": 3.901483
+    },
+    "relative_time_reduction_percent": 0.45370370924097264,
+    "initial_communication_bytes": 455,
+    "reauthentication_communication_bytes": 455,
+    "successful_runs": 100,
+    "session_key_freshness_checks_passed": 100
+}
