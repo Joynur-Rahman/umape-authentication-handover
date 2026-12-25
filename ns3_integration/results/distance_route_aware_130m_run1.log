@@ -1,0 +1,852 @@
+[0/2] Re-checking globbed directories...
+ninja: no work to do.
+
+========== FIVE-NODE TOPOLOGY ==========
+Vehicle: 10.1.1.1
+UAV-1: 10.1.1.2
+RSU-1: 10.1.1.3
+UAV-2: 10.1.1.4
+RSU-2: 10.1.1.5
+========================================
+
+Starting five-node UMAPE mobility stage 1...
+[PHY RX BEGIN] Time=0.0302042s Node=2 PacketSize=84 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=0.0302042s Node=1 PacketSize=84 RSSI=-69.688 dBm
+[PHY RX END] Time=0.0310642s Node=2 PacketSize=84
+[PHY RX END] Time=0.0310642s Node=1 PacketSize=84
+[PHY RX BEGIN] Time=0.0356367s Node=3 PacketSize=84 RSSI=-60.6571 dBm
+[PHY RX END] Time=0.0364967s Node=3 PacketSize=84
+[PHY RX BEGIN] Time=0.121689s Node=4 PacketSize=84 RSSI=-60.6571 dBm
+[PHY RX END] Time=0.122549s Node=4 PacketSize=84
+[PHY RX BEGIN] Time=0.140088s Node=0 PacketSize=84 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=0.140088s Node=1 PacketSize=84 RSSI=-60.6571 dBm
+[PHY RX END] Time=0.140948s Node=0 PacketSize=84
+[PHY RX END] Time=0.140948s Node=1 PacketSize=84
+[PHY RX BEGIN] Time=0.298052s Node=2 PacketSize=84 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=0.298052s Node=0 PacketSize=84 RSSI=-69.688 dBm
+[PHY RX END] Time=0.298912s Node=2 PacketSize=84
+[PHY RX END] Time=0.298912s Node=0 PacketSize=84
+
+[COORDINATOR] Initializing sockets...
+[COORDINATOR] Python handover worker connected.
+[COORDINATOR] Python worker initialized.
+[PHY RX BEGIN] Time=2.04394s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=2.04394s Node=1 PacketSize=100 RSSI=-69.688 dBm
+[PHY RX END] Time=2.04492s Node=2 PacketSize=100
+[PHY RX END] Time=2.04492s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=2.11464s Node=0 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=2.11464s Node=1 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX END] Time=2.11563s Node=0 PacketSize=100
+[PHY RX END] Time=2.11563s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=2.27179s Node=4 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=2.27271s Node=4 PacketSize=92
+[PHY RX BEGIN] Time=2.38444s Node=3 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=2.38536s Node=3 PacketSize=92
+[PHY RX BEGIN] Time=2.449s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=2.449s Node=0 PacketSize=100 RSSI=-69.688 dBm
+[PHY RX END] Time=2.44999s Node=2 PacketSize=100
+[PHY RX END] Time=2.44999s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=4.00885s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=4.00885s Node=1 PacketSize=100 RSSI=-69.688 dBm
+[PHY RX END] Time=4.00984s Node=2 PacketSize=100
+[PHY RX END] Time=4.00984s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=4.11124s Node=3 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=4.11216s Node=3 PacketSize=92
+[PHY RX BEGIN] Time=4.21617s Node=0 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=4.21617s Node=1 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX END] Time=4.21716s Node=0 PacketSize=100
+[PHY RX END] Time=4.21716s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=4.28085s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=4.28085s Node=0 PacketSize=100 RSSI=-69.688 dBm
+[PHY RX END] Time=4.28183s Node=2 PacketSize=100
+[PHY RX END] Time=4.28183s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=4.42844s Node=4 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=4.42937s Node=4 PacketSize=92
+[PHY RX BEGIN] Time=6.03209s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=6.03209s Node=1 PacketSize=100 RSSI=-69.688 dBm
+[PHY RX END] Time=6.03308s Node=2 PacketSize=100
+[PHY RX END] Time=6.03308s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=6.22497s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=6.22497s Node=0 PacketSize=100 RSSI=-69.688 dBm
+[PHY RX END] Time=6.22596s Node=2 PacketSize=100
+[PHY RX END] Time=6.22596s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=6.29095s Node=3 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=6.29188s Node=3 PacketSize=92
+[PHY RX BEGIN] Time=6.39535s Node=0 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=6.39535s Node=1 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX END] Time=6.39634s Node=0 PacketSize=100
+[PHY RX END] Time=6.39634s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=6.46675s Node=4 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=6.46767s Node=4 PacketSize=92
+[PHY RX BEGIN] Time=8.01559s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=8.01559s Node=1 PacketSize=100 RSSI=-69.688 dBm
+[PHY RX END] Time=8.01657s Node=2 PacketSize=100
+[PHY RX END] Time=8.01657s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=8.08839s Node=4 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=8.08931s Node=4 PacketSize=92
+[PHY RX BEGIN] Time=8.21139s Node=3 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=8.21232s Node=3 PacketSize=92
+[PHY RX BEGIN] Time=8.36217s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=8.36217s Node=0 PacketSize=100 RSSI=-69.688 dBm
+[PHY RX END] Time=8.36316s Node=2 PacketSize=100
+[PHY RX END] Time=8.36316s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=8.49669s Node=0 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=8.49669s Node=1 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX END] Time=8.49767s Node=0 PacketSize=100
+[PHY RX END] Time=8.49767s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=10.0659s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=10.0659s Node=1 PacketSize=100 RSSI=-69.688 dBm
+[PHY RX END] Time=10.0669s Node=2 PacketSize=100
+[PHY RX END] Time=10.0669s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=10.146s Node=0 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=10.146s Node=1 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX END] Time=10.147s Node=0 PacketSize=100
+[PHY RX END] Time=10.147s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=10.1827s Node=4 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=10.1836s Node=4 PacketSize=92
+[PHY RX BEGIN] Time=10.3303s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=10.3303s Node=0 PacketSize=100 RSSI=-69.688 dBm
+[PHY RX END] Time=10.3312s Node=2 PacketSize=100
+[PHY RX END] Time=10.3312s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=10.4449s Node=3 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=10.4458s Node=3 PacketSize=92
+[PHY RX BEGIN] Time=12.0863s Node=3 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=12.0872s Node=3 PacketSize=92
+[PHY RX BEGIN] Time=12.2233s Node=4 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=12.2242s Node=4 PacketSize=92
+[PHY RX BEGIN] Time=12.2662s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=12.2662s Node=0 PacketSize=100 RSSI=-69.688 dBm
+[PHY RX END] Time=12.2672s Node=2 PacketSize=100
+[PHY RX END] Time=12.2672s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=12.3672s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=12.3672s Node=1 PacketSize=100 RSSI=-69.688 dBm
+[PHY RX END] Time=12.3682s Node=2 PacketSize=100
+[PHY RX END] Time=12.3682s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=12.4268s Node=0 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=12.4268s Node=1 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX END] Time=12.4278s Node=0 PacketSize=100
+[PHY RX END] Time=12.4278s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=14.0653s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=14.0653s Node=0 PacketSize=100 RSSI=-69.688 dBm
+[PHY RX END] Time=14.0663s Node=2 PacketSize=100
+[PHY RX END] Time=14.0663s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=14.1219s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=14.1219s Node=1 PacketSize=100 RSSI=-69.688 dBm
+[PHY RX END] Time=14.1229s Node=2 PacketSize=100
+[PHY RX END] Time=14.1229s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=14.2009s Node=0 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=14.2009s Node=1 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX END] Time=14.2018s Node=0 PacketSize=100
+[PHY RX END] Time=14.2018s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=14.2285s Node=3 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=14.2294s Node=3 PacketSize=92
+[PHY RX BEGIN] Time=14.2748s Node=4 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=14.2758s Node=4 PacketSize=92
+[PHY RX BEGIN] Time=16.0913s Node=4 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=16.0922s Node=4 PacketSize=92
+[PHY RX BEGIN] Time=16.0976s Node=0 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=16.0976s Node=1 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX END] Time=16.0986s Node=0 PacketSize=100
+[PHY RX END] Time=16.0986s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=16.1882s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=16.1882s Node=1 PacketSize=100 RSSI=-69.688 dBm
+[PHY RX END] Time=16.1892s Node=2 PacketSize=100
+[PHY RX END] Time=16.1892s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=16.2378s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=16.2378s Node=0 PacketSize=100 RSSI=-69.688 dBm
+[PHY RX END] Time=16.2388s Node=2 PacketSize=100
+[PHY RX END] Time=16.2388s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=16.3625s Node=3 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=16.3634s Node=3 PacketSize=92
+
+========== STARTING UMAPE SESSION 1 ==========
+[LATENCY] M1 generation: 0.199557 ms
+[TCP] START round trip: 0.795341 ms
+
+[SENT] M1 | 105 bytes | 17.0002 seconds
+[PHY RX BEGIN] Time=17.0003s Node=2 PacketSize=64 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=17.0003s Node=1 PacketSize=64 RSSI=-69.688 dBm
+[PHY RX END] Time=17.001s Node=2 PacketSize=64
+[PHY RX END] Time=17.001s Node=1 PacketSize=64
+[PHY RX BEGIN] Time=17.001s Node=2 PacketSize=64 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=17.001s Node=0 PacketSize=64 RSSI=-69.688 dBm
+[PHY RX END] Time=17.0017s Node=2 PacketSize=64
+[PHY RX END] Time=17.0017s Node=0 PacketSize=64
+[PHY RX BEGIN] Time=17.0017s Node=2 PacketSize=14 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=17.0017s Node=1 PacketSize=14 RSSI=-69.688 dBm
+[PHY RX END] Time=17.002s Node=2 PacketSize=14
+[PHY RX END] Time=17.002s Node=1 PacketSize=14
+[PHY RX BEGIN] Time=17.0023s Node=2 PacketSize=169 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=17.0023s Node=1 PacketSize=169 RSSI=-69.688 dBm
+[PHY RX END] Time=17.0039s Node=2 PacketSize=169
+[PHY RX END] Time=17.0039s Node=1 PacketSize=169
+\n[RECEIVED] S1_M1 | 105 bytes | Network delay: 3.6762 ms\n[PYTHON] Invoking RECEIVE_M1 after UDP reception.
+[PYTHON] RECEIVE_M1 completed in 2.45909 ms
+[LATENCY] RECEIVE_M1 cryptographic processing: 0.783833 ms
+[PHY RX BEGIN] Time=17.0039s Node=2 PacketSize=14 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=17.0039s Node=0 PacketSize=14 RSSI=-69.688 dBm
+[PHY RX END] Time=17.0042s Node=2 PacketSize=14
+[PHY RX END] Time=17.0042s Node=0 PacketSize=14
+
+[SENT] M2 | 138 bytes | 17.0047 seconds
+[PHY RX BEGIN] Time=17.0117s Node=2 PacketSize=64 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=17.0117s Node=0 PacketSize=64 RSSI=-69.688 dBm
+[PHY RX END] Time=17.0124s Node=2 PacketSize=64
+[PHY RX END] Time=17.0124s Node=0 PacketSize=64
+[PHY RX BEGIN] Time=17.0125s Node=0 PacketSize=64 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=17.0125s Node=1 PacketSize=64 RSSI=-60.6571 dBm
+[PHY RX END] Time=17.0132s Node=0 PacketSize=64
+[PHY RX END] Time=17.0132s Node=1 PacketSize=64
+[PHY RX BEGIN] Time=17.0132s Node=2 PacketSize=14 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=17.0132s Node=0 PacketSize=14 RSSI=-69.688 dBm
+[PHY RX END] Time=17.0135s Node=2 PacketSize=14
+[PHY RX END] Time=17.0135s Node=0 PacketSize=14
+[PHY RX BEGIN] Time=17.0136s Node=2 PacketSize=202 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=17.0136s Node=0 PacketSize=202 RSSI=-69.688 dBm
+[PHY RX END] Time=17.0154s Node=2 PacketSize=202
+\n[RECEIVED] S1_M2 | 138 bytes | Network delay: 10.7201 ms\n[PYTHON] Invoking RECEIVE_M2 after UDP reception.
+[PYTHON] RECEIVE_M2 completed in 1.45994 ms
+[LATENCY] RECEIVE_M2 cryptographic processing: 0.992893 ms
+[PHY RX END] Time=17.0154s Node=0 PacketSize=202
+[PHY RX BEGIN] Time=17.0154s Node=0 PacketSize=14 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=17.0154s Node=1 PacketSize=14 RSSI=-60.6571 dBm
+[PHY RX END] Time=17.0157s Node=0 PacketSize=14
+[PHY RX END] Time=17.0157s Node=1 PacketSize=14
+
+[SENT] M3 | 106 bytes | 17.0164 seconds
+[PHY RX BEGIN] Time=17.0194s Node=0 PacketSize=64 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=17.0194s Node=1 PacketSize=64 RSSI=-60.6571 dBm
+[PHY RX END] Time=17.0201s Node=0 PacketSize=64
+[PHY RX END] Time=17.0201s Node=1 PacketSize=64
+[PHY RX BEGIN] Time=17.0202s Node=2 PacketSize=64 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=17.0202s Node=0 PacketSize=64 RSSI=-69.688 dBm
+[PHY RX END] Time=17.0202s Node=2 PacketSize=64
+[PHY RX END] Time=17.0202s Node=0 PacketSize=64
+[PHY RX BEGIN] Time=17.0202s Node=0 PacketSize=14 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=17.0202s Node=1 PacketSize=14 RSSI=-60.6571 dBm
+[PHY RX END] Time=17.0203s Node=0 PacketSize=14
+[PHY RX END] Time=17.0203s Node=1 PacketSize=14
+[PHY RX BEGIN] Time=17.0204s Node=0 PacketSize=170 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=17.0204s Node=1 PacketSize=170 RSSI=-60.6571 dBm
+[PHY RX END] Time=17.0204s Node=0 PacketSize=170
+[PHY RX END] Time=17.0204s Node=1 PacketSize=170
+\n[RECEIVED] S1_M3 | 106 bytes | Network delay: 4.0501 ms\n[PYTHON] Invoking RECEIVE_M3 after UDP reception.
+[PYTHON] RECEIVE_M3 completed in 1.73623 ms
+[LATENCY] RECEIVE_M3 cryptographic processing: 1.22975 ms
+[PHY RX BEGIN] Time=17.0204s Node=2 PacketSize=14 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=17.0204s Node=0 PacketSize=14 RSSI=-69.688 dBm
+[PHY RX END] Time=17.0205s Node=2 PacketSize=14
+[PHY RX END] Time=17.0205s Node=0 PacketSize=14
+
+[SENT] M4 | 106 bytes | 17.0217 seconds
+[PHY RX BEGIN] Time=17.0297s Node=2 PacketSize=64 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=17.0297s Node=0 PacketSize=64 RSSI=-69.688 dBm
+[PHY RX END] Time=17.0304s Node=2 PacketSize=64
+[PHY RX END] Time=17.0304s Node=0 PacketSize=64
+[PHY RX BEGIN] Time=17.0305s Node=2 PacketSize=64 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=17.0305s Node=1 PacketSize=64 RSSI=-69.688 dBm
+[PHY RX END] Time=17.0305s Node=2 PacketSize=64
+[PHY RX END] Time=17.0305s Node=1 PacketSize=64
+[PHY RX BEGIN] Time=17.0305s Node=2 PacketSize=14 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=17.0305s Node=0 PacketSize=14 RSSI=-69.688 dBm
+[PHY RX END] Time=17.0305s Node=2 PacketSize=14
+[PHY RX END] Time=17.0305s Node=0 PacketSize=14
+[PHY RX BEGIN] Time=17.0307s Node=2 PacketSize=170 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=17.0307s Node=0 PacketSize=170 RSSI=-69.688 dBm
+[PHY RX END] Time=17.0308s Node=2 PacketSize=170
+[PHY RX END] Time=17.0308s Node=0 PacketSize=170
+\n[RECEIVED] S1_M4 | 106 bytes | Network delay: 9.1102 ms\n[PYTHON] Invoking RECEIVE_M4 for session 1.
+[PHY RX BEGIN] Time=17.0308s Node=2 PacketSize=14 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=17.0308s Node=1 PacketSize=14 RSSI=-69.688 dBm
+[PHY RX END] Time=17.0308s Node=2 PacketSize=14
+[PHY RX END] Time=17.0308s Node=1 PacketSize=14
+
+====================================
+AUTHENTICATION SUCCESS - SESSION 1
+SESSION KEY AGREEMENT VERIFIED
+====================================
+[LATENCY] Session 1 end-to-end authentication latency: 31.6547 ms
+[POSITION] Before movement | x=20 m | y=0 m | time=17.5 s
+
+[MOBILITY] Vehicle movement started. Speed=5 m/s Time=18 s
+[PHY RX BEGIN] Time=18.1034s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=18.1034s Node=0 PacketSize=100 RSSI=-70.0205 dBm
+[PHY RX END] Time=18.1044s Node=2 PacketSize=100
+[PHY RX END] Time=18.1044s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=18.3479s Node=1 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=18.3479s Node=0 PacketSize=100 RSSI=-62.7467 dBm
+[PHY RX END] Time=18.3489s Node=1 PacketSize=100
+[PHY RX END] Time=18.3489s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=18.3764s Node=4 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=18.3774s Node=4 PacketSize=92
+[PHY RX BEGIN] Time=18.3878s Node=2 PacketSize=100 RSSI=-62.9659 dBm
+[PHY RX BEGIN] Time=18.3878s Node=1 PacketSize=100 RSSI=-70.8935 dBm
+[PHY RX END] Time=18.3888s Node=2 PacketSize=100
+[PHY RX END] Time=18.3888s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=18.4531s Node=3 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=18.454s Node=3 PacketSize=92
+[PHY RX BEGIN] Time=20.0802s Node=4 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=20.0811s Node=4 PacketSize=92
+[PHY RX BEGIN] Time=20.2277s Node=3 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=20.2286s Node=3 PacketSize=92
+[PHY RX BEGIN] Time=20.422s Node=1 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=20.422s Node=0 PacketSize=100 RSSI=-70.9947 dBm
+[PHY RX END] Time=20.423s Node=1 PacketSize=100
+[PHY RX END] Time=20.423s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=20.4292s Node=2 PacketSize=100 RSSI=-71.0159 dBm
+[PHY RX BEGIN] Time=20.4292s Node=1 PacketSize=100 RSSI=-75.8709 dBm
+[PHY RX END] Time=20.4302s Node=2 PacketSize=100
+[PHY RX END] Time=20.4302s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=20.4523s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=20.4523s Node=0 PacketSize=100 RSSI=-75.9177 dBm
+[PHY RX END] Time=20.4533s Node=2 PacketSize=100
+[PHY RX END] Time=20.4533s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=22.0112s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=22.0112s Node=0 PacketSize=100 RSSI=-78.737 dBm
+[PHY RX END] Time=22.0121s Node=2 PacketSize=100
+[PHY RX END] Time=22.0121s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=22.0261s Node=1 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=22.0261s Node=0 PacketSize=100 RSSI=-75.0272 dBm
+[PHY RX END] Time=22.027s Node=1 PacketSize=100
+[PHY RX END] Time=22.027s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=22.0353s Node=2 PacketSize=100 RSSI=-75.0472 dBm
+[PHY RX BEGIN] Time=22.0353s Node=1 PacketSize=100 RSSI=-78.7763 dBm
+[PHY RX END] Time=22.0363s Node=2 PacketSize=100
+[PHY RX END] Time=22.0363s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=22.3641s Node=3 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=22.365s Node=3 PacketSize=92
+[PHY RX BEGIN] Time=22.4464s Node=4 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=22.4473s Node=4 PacketSize=92
+[PHY RX BEGIN] Time=24.121s Node=1 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=24.121s Node=0 PacketSize=100 RSSI=-78.9144 dBm
+[PHY RX END] Time=24.122s Node=1 PacketSize=100
+[PHY RX END] Time=24.122s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=24.1308s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=24.1308s Node=0 PacketSize=100 RSSI=-81.7955 dBm
+[PHY RX END] Time=24.1318s Node=2 PacketSize=100
+[PHY RX END] Time=24.1318s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=24.255s Node=2 PacketSize=100 RSSI=-79.1278 dBm
+[PHY RX BEGIN] Time=24.255s Node=1 PacketSize=100 RSSI=-81.9543 dBm
+[PHY RX BEGIN] Time=24.255s Node=4 PacketSize=100 RSSI=-85.7705 dBm
+[PHY RX END] Time=24.256s Node=2 PacketSize=100
+[PHY RX END] Time=24.256s Node=1 PacketSize=100
+[PHY RX END] Time=24.256s Node=4 PacketSize=100
+[PHY RX BEGIN] Time=24.3627s Node=3 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=24.3627s Node=0 PacketSize=92 RSSI=-85.6681 dBm
+[PHY RX END] Time=24.3636s Node=3 PacketSize=92
+[PHY RX END] Time=24.3636s Node=0 PacketSize=92
+[PHY RX BEGIN] Time=24.4931s Node=4 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=24.494s Node=4 PacketSize=92
+
+========== OLSR DIAGNOSTIC ==========
+Time: 26.0s
+Node: UAV-2 (Node ID 3)
+Simulation time: 26 s
+
+[ONE-HOP NEIGHBORS]
+Neighbor: 10.1.1.5 | Status: SYMMETRIC
+
+[TWO-HOP NEIGHBORS]
+None
+
+[OLSR ROUTING TABLE]
+Destination: 10.1.1.5 | Next hop: 10.1.1.5 | Interface: 1 | Hops: 1
+=====================================
+
+========== OLSR DIAGNOSTIC ==========
+Time: 26.0s
+Node: RSU-2 (Node ID 4)
+Simulation time: 26 s
+
+[ONE-HOP NEIGHBORS]
+Neighbor: 10.1.1.4 | Status: SYMMETRIC
+Neighbor: 10.1.1.1 | Status: NOT_SYMMETRIC
+
+[TWO-HOP NEIGHBORS]
+None
+
+[OLSR ROUTING TABLE]
+Destination: 10.1.1.4 | Next hop: 10.1.1.4 | Interface: 1 | Hops: 1
+=====================================
+[PHY RX BEGIN] Time=26.0034s Node=1 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=26.0034s Node=0 PacketSize=100 RSSI=-81.6307 dBm
+[PHY RX END] Time=26.0044s Node=1 PacketSize=100
+[PHY RX END] Time=26.0044s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=26.0518s Node=4 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=26.0518s Node=0 PacketSize=92 RSSI=-85.9618 dBm
+[PHY RX END] Time=26.0527s Node=4 PacketSize=92
+[PHY RX END] Time=26.0527s Node=0 PacketSize=92
+[PHY RX BEGIN] Time=26.1286s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=26.1286s Node=0 PacketSize=100 RSSI=-84.1405 dBm
+[PHY RX END] Time=26.1296s Node=2 PacketSize=100
+[PHY RX END] Time=26.1296s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=26.1343s Node=2 PacketSize=108 RSSI=-81.8 dBm
+[PHY RX BEGIN] Time=26.1343s Node=4 PacketSize=108 RSSI=-83.855 dBm
+[PHY RX BEGIN] Time=26.1343s Node=1 PacketSize=108 RSSI=-84.1467 dBm
+[PHY RX BEGIN] Time=26.1343s Node=3 PacketSize=108 RSSI=-85.8844 dBm
+[PHY RX END] Time=26.1354s Node=2 PacketSize=108
+[PHY RX END] Time=26.1354s Node=4 PacketSize=108
+[PHY RX END] Time=26.1354s Node=1 PacketSize=108
+[PHY RX END] Time=26.1354s Node=3 PacketSize=108
+[PHY RX BEGIN] Time=26.2082s Node=3 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=26.2082s Node=0 PacketSize=100 RSSI=-83.7736 dBm
+[PHY RX END] Time=26.2092s Node=3 PacketSize=100
+[PHY RX END] Time=26.2092s Node=0 PacketSize=100
+
+========== OLSR DIAGNOSTIC ==========
+Time: 27.0s
+Node: UAV-2 (Node ID 3)
+Simulation time: 27 s
+
+[ONE-HOP NEIGHBORS]
+Neighbor: 10.1.1.5 | Status: SYMMETRIC
+Neighbor: 10.1.1.1 | Status: NOT_SYMMETRIC
+
+[TWO-HOP NEIGHBORS]
+None
+
+[OLSR ROUTING TABLE]
+Destination: 10.1.1.5 | Next hop: 10.1.1.5 | Interface: 1 | Hops: 1
+=====================================
+
+========== OLSR DIAGNOSTIC ==========
+Time: 27.0s
+Node: RSU-2 (Node ID 4)
+Simulation time: 27 s
+
+[ONE-HOP NEIGHBORS]
+Neighbor: 10.1.1.4 | Status: SYMMETRIC
+Neighbor: 10.1.1.1 | Status: SYMMETRIC
+
+[TWO-HOP NEIGHBORS]
+Via: 10.1.1.1 | Two-hop destination: 10.1.1.3 | Expires at: 32.1354 s
+Via: 10.1.1.1 | Two-hop destination: 10.1.1.2 | Expires at: 32.1354 s
+
+[OLSR ROUTING TABLE]
+Destination: 10.1.1.1 | Next hop: 10.1.1.1 | Interface: 1 | Hops: 1
+Destination: 10.1.1.2 | Next hop: 10.1.1.1 | Interface: 1 | Hops: 2
+Destination: 10.1.1.3 | Next hop: 10.1.1.1 | Interface: 1 | Hops: 2
+Destination: 10.1.1.4 | Next hop: 10.1.1.4 | Interface: 1 | Hops: 1
+=====================================
+
+========== OLSR DIAGNOSTIC ==========
+Time: 28.0s
+Node: UAV-2 (Node ID 3)
+Simulation time: 28 s
+
+[ONE-HOP NEIGHBORS]
+Neighbor: 10.1.1.5 | Status: SYMMETRIC
+Neighbor: 10.1.1.1 | Status: NOT_SYMMETRIC
+
+[TWO-HOP NEIGHBORS]
+None
+
+[OLSR ROUTING TABLE]
+Destination: 10.1.1.5 | Next hop: 10.1.1.5 | Interface: 1 | Hops: 1
+=====================================
+
+========== OLSR DIAGNOSTIC ==========
+Time: 28.0s
+Node: RSU-2 (Node ID 4)
+Simulation time: 28 s
+
+[ONE-HOP NEIGHBORS]
+Neighbor: 10.1.1.4 | Status: SYMMETRIC
+Neighbor: 10.1.1.1 | Status: SYMMETRIC
+
+[TWO-HOP NEIGHBORS]
+Via: 10.1.1.1 | Two-hop destination: 10.1.1.3 | Expires at: 32.1354 s
+Via: 10.1.1.1 | Two-hop destination: 10.1.1.2 | Expires at: 32.1354 s
+
+[OLSR ROUTING TABLE]
+Destination: 10.1.1.1 | Next hop: 10.1.1.1 | Interface: 1 | Hops: 1
+Destination: 10.1.1.2 | Next hop: 10.1.1.1 | Interface: 1 | Hops: 2
+Destination: 10.1.1.3 | Next hop: 10.1.1.1 | Interface: 1 | Hops: 2
+Destination: 10.1.1.4 | Next hop: 10.1.1.4 | Interface: 1 | Hops: 1
+=====================================
+
+========== OLSR DIAGNOSTIC ==========
+Time: 28.27s
+Node: UAV-2 (Node ID 3)
+Simulation time: 28.27 s
+
+[ONE-HOP NEIGHBORS]
+Neighbor: 10.1.1.5 | Status: SYMMETRIC
+Neighbor: 10.1.1.1 | Status: NOT_SYMMETRIC
+
+[TWO-HOP NEIGHBORS]
+None
+
+[OLSR ROUTING TABLE]
+Destination: 10.1.1.5 | Next hop: 10.1.1.5 | Interface: 1 | Hops: 1
+=====================================
+
+========== OLSR DIAGNOSTIC ==========
+Time: 28.27s
+Node: RSU-2 (Node ID 4)
+Simulation time: 28.27 s
+
+[ONE-HOP NEIGHBORS]
+Neighbor: 10.1.1.4 | Status: SYMMETRIC
+Neighbor: 10.1.1.1 | Status: SYMMETRIC
+
+[TWO-HOP NEIGHBORS]
+Via: 10.1.1.1 | Two-hop destination: 10.1.1.3 | Expires at: 32.1354 s
+Via: 10.1.1.1 | Two-hop destination: 10.1.1.2 | Expires at: 32.1354 s
+
+[OLSR ROUTING TABLE]
+Destination: 10.1.1.1 | Next hop: 10.1.1.1 | Interface: 1 | Hops: 1
+Destination: 10.1.1.2 | Next hop: 10.1.1.1 | Interface: 1 | Hops: 2
+Destination: 10.1.1.3 | Next hop: 10.1.1.1 | Interface: 1 | Hops: 2
+Destination: 10.1.1.4 | Next hop: 10.1.1.4 | Interface: 1 | Hops: 1
+=====================================
+[PHY RX BEGIN] Time=28.2939s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX END] Time=28.2949s Node=2 PacketSize=100
+[PHY RX BEGIN] Time=28.4126s Node=3 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=28.4126s Node=0 PacketSize=100 RSSI=-81.0773 dBm
+[PHY RX END] Time=28.4136s Node=3 PacketSize=100
+[PHY RX END] Time=28.4136s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=28.4445s Node=4 PacketSize=116 RSSI=-81.0337 dBm
+[PHY RX BEGIN] Time=28.4445s Node=3 PacketSize=116 RSSI=-83.5098 dBm
+[PHY RX BEGIN] Time=28.4445s Node=2 PacketSize=116 RSSI=-84.4756 dBm
+[PHY RX END] Time=28.4457s Node=4 PacketSize=116
+[PHY RX END] Time=28.4457s Node=3 PacketSize=116
+[PHY RX END] Time=28.4457s Node=2 PacketSize=116
+[PHY RX BEGIN] Time=28.4597s Node=4 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=28.4597s Node=0 PacketSize=100 RSSI=-83.4927 dBm
+[PHY RX END] Time=28.4607s Node=4 PacketSize=100
+[PHY RX END] Time=28.4607s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=28.4925s Node=1 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=28.4925s Node=0 PacketSize=100 RSSI=-84.5257 dBm
+[PHY RX END] Time=28.4935s Node=1 PacketSize=100
+[PHY RX END] Time=28.4935s Node=0 PacketSize=100
+\n========== MOBILITY HANDOVER TRIGGER ==========\nSimulation time: 28.5 s\nVehicle-to-UAV-1 distance: 72.5 m\nVehicle-to-UAV-2 distance: 57.5 m\nVehicle -> UAV-2 OLSR route: READY\nUAV-2 -> Vehicle OLSR route: READY\nStarting full UMAPE re-authentication with UAV-2.\n===============================================\n
+========== STARTING UMAPE SESSION 2 ==========
+[LATENCY] M1 generation: 0.188073 ms
+[TCP] START round trip: 0.919504 ms
+
+[SENT] M1 | 105 bytes | 28.5002 seconds
+[PHY RX BEGIN] Time=28.5092s Node=4 PacketSize=64 RSSI=-80.9452 dBm
+[PHY RX BEGIN] Time=28.5092s Node=3 PacketSize=64 RSSI=-83.4367 dBm
+[PHY RX BEGIN] Time=28.5092s Node=2 PacketSize=64 RSSI=-84.5431 dBm
+[PHY RX END] Time=28.5099s Node=4 PacketSize=64
+[PHY RX END] Time=28.5099s Node=3 PacketSize=64
+[PHY RX END] Time=28.5099s Node=2 PacketSize=64
+[PHY RX BEGIN] Time=28.51s Node=4 PacketSize=64 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=28.51s Node=0 PacketSize=64 RSSI=-83.4358 dBm
+[PHY RX END] Time=28.5107s Node=4 PacketSize=64
+[PHY RX END] Time=28.5107s Node=0 PacketSize=64
+[PHY RX BEGIN] Time=28.5107s Node=4 PacketSize=14 RSSI=-80.9432 dBm
+[PHY RX BEGIN] Time=28.5107s Node=3 PacketSize=14 RSSI=-83.435 dBm
+[PHY RX BEGIN] Time=28.5107s Node=2 PacketSize=14 RSSI=-84.5447 dBm
+[PHY RX END] Time=28.511s Node=4 PacketSize=14
+[PHY RX END] Time=28.511s Node=3 PacketSize=14
+[PHY RX END] Time=28.511s Node=2 PacketSize=14
+[PHY RX BEGIN] Time=28.5112s Node=4 PacketSize=169 RSSI=-80.9425 dBm
+[PHY RX BEGIN] Time=28.5112s Node=3 PacketSize=169 RSSI=-83.4344 dBm
+[PHY RX BEGIN] Time=28.5112s Node=2 PacketSize=169 RSSI=-84.5452 dBm
+[PHY RX END] Time=28.5128s Node=4 PacketSize=169
+[PHY RX END] Time=28.5128s Node=3 PacketSize=169
+\n[RECEIVED] S2_M1 | 105 bytes | Network delay: 12.5966 ms\n[PYTHON] Invoking RECEIVE_M1 after UDP reception.
+[PYTHON] RECEIVE_M1 completed in 1.13678 ms
+[LATENCY] RECEIVE_M1 cryptographic processing: 0.682795 ms
+[PHY RX END] Time=28.5128s Node=2 PacketSize=169
+[PHY RX BEGIN] Time=28.5128s Node=4 PacketSize=14 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=28.5128s Node=0 PacketSize=14 RSSI=-83.4326 dBm
+[PHY RX END] Time=28.5131s Node=4 PacketSize=14
+[PHY RX END] Time=28.5131s Node=0 PacketSize=14
+
+[SENT] M2 | 138 bytes | 28.5135 seconds
+[PHY RX BEGIN] Time=28.5175s Node=4 PacketSize=64 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=28.5175s Node=0 PacketSize=64 RSSI=-83.4273 dBm
+[PHY RX END] Time=28.5182s Node=4 PacketSize=64
+[PHY RX END] Time=28.5182s Node=0 PacketSize=64
+[PHY RX BEGIN] Time=28.5183s Node=3 PacketSize=64 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=28.5183s Node=0 PacketSize=64 RSSI=-80.9328 dBm
+[PHY RX END] Time=28.519s Node=3 PacketSize=64
+[PHY RX END] Time=28.519s Node=0 PacketSize=64
+[PHY RX BEGIN] Time=28.519s Node=4 PacketSize=14 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=28.519s Node=0 PacketSize=14 RSSI=-83.4256 dBm
+[PHY RX END] Time=28.5193s Node=4 PacketSize=14
+[PHY RX END] Time=28.5193s Node=0 PacketSize=14
+[PHY RX BEGIN] Time=28.5194s Node=4 PacketSize=202 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=28.5194s Node=0 PacketSize=202 RSSI=-83.4252 dBm
+[PHY RX END] Time=28.5212s Node=4 PacketSize=202
+\n[RECEIVED] S2_M2 | 138 bytes | Network delay: 7.7001 ms\n[PYTHON] Invoking RECEIVE_M2 after UDP reception.
+[PYTHON] RECEIVE_M2 completed in 1.35861 ms
+[LATENCY] RECEIVE_M2 cryptographic processing: 0.998803 ms
+[PHY RX END] Time=28.5212s Node=0 PacketSize=202
+[PHY RX BEGIN] Time=28.5212s Node=3 PacketSize=14 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=28.5212s Node=0 PacketSize=14 RSSI=-80.9288 dBm
+[PHY RX END] Time=28.5215s Node=3 PacketSize=14
+[PHY RX END] Time=28.5215s Node=0 PacketSize=14
+
+[SENT] M3 | 106 bytes | 28.5222 seconds
+[PHY RX BEGIN] Time=28.5272s Node=3 PacketSize=64 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=28.5272s Node=0 PacketSize=64 RSSI=-80.9205 dBm
+[PHY RX END] Time=28.5279s Node=3 PacketSize=64
+[PHY RX END] Time=28.5279s Node=0 PacketSize=64
+[PHY RX BEGIN] Time=28.528s Node=4 PacketSize=64 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=28.528s Node=0 PacketSize=64 RSSI=-83.4154 dBm
+[PHY RX END] Time=28.528s Node=4 PacketSize=64
+[PHY RX END] Time=28.528s Node=0 PacketSize=64
+[PHY RX BEGIN] Time=28.528s Node=3 PacketSize=14 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=28.528s Node=0 PacketSize=14 RSSI=-80.9194 dBm
+[PHY RX END] Time=28.5281s Node=3 PacketSize=14
+[PHY RX END] Time=28.5281s Node=0 PacketSize=14
+[PHY RX BEGIN] Time=28.5283s Node=3 PacketSize=170 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=28.5283s Node=0 PacketSize=170 RSSI=-80.919 dBm
+[PHY RX END] Time=28.5284s Node=3 PacketSize=170
+\n[RECEIVED] S2_M3 | 106 bytes | Network delay: 6.2101 ms\n[PYTHON] Invoking RECEIVE_M3 after UDP reception.
+[PYTHON] RECEIVE_M3 completed in 1.14213 ms
+[LATENCY] RECEIVE_M3 cryptographic processing: 0.791459 ms
+[PHY RX END] Time=28.5284s Node=0 PacketSize=170
+[PHY RX BEGIN] Time=28.5284s Node=4 PacketSize=14 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=28.5284s Node=0 PacketSize=14 RSSI=-83.4149 dBm
+[PHY RX END] Time=28.5284s Node=4 PacketSize=14
+[PHY RX END] Time=28.5284s Node=0 PacketSize=14
+
+[SENT] M4 | 106 bytes | 28.5292 seconds
+[PHY RX BEGIN] Time=28.5382s Node=4 PacketSize=64 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=28.5382s Node=0 PacketSize=64 RSSI=-83.4038 dBm
+[PHY RX END] Time=28.5389s Node=4 PacketSize=64
+[PHY RX END] Time=28.5389s Node=0 PacketSize=64
+[PHY RX BEGIN] Time=28.539s Node=4 PacketSize=64 RSSI=-80.9043 dBm
+[PHY RX BEGIN] Time=28.539s Node=3 PacketSize=64 RSSI=-83.4029 dBm
+[PHY RX BEGIN] Time=28.539s Node=2 PacketSize=64 RSSI=-84.5741 dBm
+[PHY RX END] Time=28.539s Node=4 PacketSize=64
+[PHY RX END] Time=28.539s Node=3 PacketSize=64
+[PHY RX END] Time=28.539s Node=2 PacketSize=64
+[PHY RX BEGIN] Time=28.539s Node=4 PacketSize=14 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=28.539s Node=0 PacketSize=14 RSSI=-83.4028 dBm
+[PHY RX END] Time=28.5391s Node=4 PacketSize=14
+[PHY RX END] Time=28.5391s Node=0 PacketSize=14
+[PHY RX BEGIN] Time=28.5394s Node=4 PacketSize=170 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=28.5394s Node=0 PacketSize=170 RSSI=-83.4025 dBm
+[PHY RX END] Time=28.5394s Node=4 PacketSize=170
+[PHY RX END] Time=28.5394s Node=0 PacketSize=170
+\n[RECEIVED] S2_M4 | 106 bytes | Network delay: 10.2746 ms\n[PYTHON] Invoking RECEIVE_M4 for session 2.
+[PHY RX BEGIN] Time=28.5395s Node=4 PacketSize=14 RSSI=-80.9037 dBm
+[PHY RX BEGIN] Time=28.5395s Node=3 PacketSize=14 RSSI=-83.4024 dBm
+[PHY RX BEGIN] Time=28.5395s Node=2 PacketSize=14 RSSI=-84.5746 dBm
+[PHY RX END] Time=28.5395s Node=4 PacketSize=14
+[PHY RX END] Time=28.5395s Node=3 PacketSize=14
+[PHY RX END] Time=28.5395s Node=2 PacketSize=14
+
+====================================
+AUTHENTICATION SUCCESS - SESSION 2
+SESSION KEY AGREEMENT VERIFIED
+====================================
+[LATENCY] Session 2 end-to-end authentication latency: 40.2959 ms
+[PHY RX BEGIN] Time=30.1219s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX END] Time=30.1228s Node=2 PacketSize=100
+[PHY RX BEGIN] Time=30.16s Node=4 PacketSize=136 RSSI=-78.4557 dBm
+[PHY RX BEGIN] Time=30.16s Node=3 PacketSize=136 RSSI=-81.4161 dBm
+[PHY RX END] Time=30.1612s Node=4 PacketSize=136
+[PHY RX END] Time=30.1612s Node=3 PacketSize=136
+[PHY RX BEGIN] Time=30.2328s Node=1 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX END] Time=30.2338s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=30.3259s Node=4 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=30.3259s Node=0 PacketSize=100 RSSI=-81.1945 dBm
+[PHY RX END] Time=30.3269s Node=4 PacketSize=100
+[PHY RX END] Time=30.3269s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=30.4564s Node=3 PacketSize=140 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=30.4564s Node=0 PacketSize=140 RSSI=-77.9536 dBm
+[PHY RX END] Time=30.4577s Node=3 PacketSize=140
+[PHY RX END] Time=30.4577s Node=0 PacketSize=140
+[PHY RX BEGIN] Time=30.6318s Node=4 PacketSize=88 RSSI=-77.6471 dBm
+[PHY RX BEGIN] Time=30.6318s Node=3 PacketSize=88 RSSI=-80.7759 dBm
+[PHY RX END] Time=30.6327s Node=4 PacketSize=88
+[PHY RX END] Time=30.6327s Node=3 PacketSize=88
+[POSITION] During movement | x=85 m | y=0 m | time=31 s
+[PHY RX BEGIN] Time=32.0251s Node=1 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX END] Time=32.0261s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=32.0314s Node=4 PacketSize=116 RSSI=-74.9024 dBm
+[PHY RX BEGIN] Time=32.0314s Node=3 PacketSize=116 RSSI=-78.6677 dBm
+[PHY RX END] Time=32.0325s Node=4 PacketSize=116
+[PHY RX END] Time=32.0325s Node=3 PacketSize=116
+[PHY RX BEGIN] Time=32.0561s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX END] Time=32.0571s Node=2 PacketSize=100
+[PHY RX BEGIN] Time=32.1612s Node=4 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=32.1612s Node=0 PacketSize=100 RSSI=-78.4537 dBm
+[PHY RX END] Time=32.1622s Node=4 PacketSize=100
+[PHY RX END] Time=32.1622s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=32.4323s Node=3 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=32.4323s Node=0 PacketSize=100 RSSI=-73.9965 dBm
+[PHY RX END] Time=32.4333s Node=3 PacketSize=100
+[PHY RX END] Time=32.4333s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=34.1315s Node=1 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX END] Time=34.1325s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=34.154s Node=4 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=34.154s Node=0 PacketSize=100 RSSI=-74.632 dBm
+[PHY RX END] Time=34.155s Node=4 PacketSize=100
+[PHY RX END] Time=34.155s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=34.3116s Node=4 PacketSize=116 RSSI=-68.6314 dBm
+[PHY RX BEGIN] Time=34.3116s Node=3 PacketSize=116 RSSI=-74.2759 dBm
+[PHY RX END] Time=34.3127s Node=4 PacketSize=116
+[PHY RX END] Time=34.3127s Node=3 PacketSize=116
+[PHY RX BEGIN] Time=34.3958s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX END] Time=34.3968s Node=2 PacketSize=100
+[PHY RX BEGIN] Time=34.4244s Node=3 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=34.4244s Node=0 PacketSize=100 RSSI=-68.2268 dBm
+[PHY RX END] Time=34.4253s Node=3 PacketSize=100
+[PHY RX END] Time=34.4253s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=35.1495s Node=1 PacketSize=88 RSSI=-60.6571 dBm
+[PHY RX END] Time=35.1503s Node=1 PacketSize=88
+[PHY RX BEGIN] Time=35.37s Node=4 PacketSize=92 RSSI=-64.2249 dBm
+[PHY RX BEGIN] Time=35.37s Node=3 PacketSize=92 RSSI=-71.5936 dBm
+[PHY RX END] Time=35.3709s Node=4 PacketSize=92
+[PHY RX END] Time=35.3709s Node=3 PacketSize=92
+[PHY RX BEGIN] Time=36.0126s Node=4 PacketSize=116 RSSI=-60.5745 dBm
+[PHY RX BEGIN] Time=36.0126s Node=3 PacketSize=116 RSSI=-69.6468 dBm
+[PHY RX END] Time=36.0138s Node=4 PacketSize=116
+[PHY RX END] Time=36.0138s Node=3 PacketSize=116
+[PHY RX BEGIN] Time=36.1678s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX END] Time=36.1688s Node=2 PacketSize=100
+[PHY RX BEGIN] Time=36.2044s Node=4 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=36.2044s Node=0 PacketSize=100 RSSI=-69.0048 dBm
+[PHY RX END] Time=36.2053s Node=4 PacketSize=100
+[PHY RX END] Time=36.2053s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=36.266s Node=0 PacketSize=100 RSSI=-58.7974 dBm
+[PHY RX BEGIN] Time=36.266s Node=3 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX END] Time=36.267s Node=0 PacketSize=100
+[PHY RX END] Time=36.267s Node=3 PacketSize=100
+[PHY RX BEGIN] Time=36.3606s Node=1 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX END] Time=36.3616s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=38.1339s Node=0 PacketSize=100 RSSI=-30.6571 dBm
+[PHY RX BEGIN] Time=38.1339s Node=3 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX END] Time=38.1349s Node=0 PacketSize=100
+[PHY RX END] Time=38.1349s Node=3 PacketSize=100
+[PHY RX BEGIN] Time=38.1652s Node=2 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX END] Time=38.1662s Node=2 PacketSize=100
+[PHY RX BEGIN] Time=38.2819s Node=4 PacketSize=116 RSSI=-35.1294 dBm
+[PHY RX BEGIN] Time=38.2819s Node=3 PacketSize=116 RSSI=-58.6776 dBm
+[PHY RX END] Time=38.283s Node=4 PacketSize=116
+[PHY RX END] Time=38.283s Node=3 PacketSize=116
+[PHY RX BEGIN] Time=38.3205s Node=1 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX END] Time=38.3215s Node=1 PacketSize=100
+[PHY RX BEGIN] Time=38.4508s Node=0 PacketSize=100 RSSI=-57.3295 dBm
+[PHY RX BEGIN] Time=38.4508s Node=4 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX END] Time=38.4518s Node=0 PacketSize=100
+[PHY RX END] Time=38.4518s Node=4 PacketSize=100
+[PHY RX BEGIN] Time=40.1931s Node=2 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=40.1941s Node=2 PacketSize=92
+[PHY RX BEGIN] Time=40.2205s Node=0 PacketSize=100 RSSI=-31.9299 dBm
+[PHY RX BEGIN] Time=40.2205s Node=4 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX END] Time=40.2215s Node=0 PacketSize=100
+[PHY RX END] Time=40.2215s Node=4 PacketSize=100
+[PHY RX BEGIN] Time=40.275s Node=3 PacketSize=132 RSSI=-34.8054 dBm
+[PHY RX BEGIN] Time=40.275s Node=4 PacketSize=132 RSSI=-62.3355 dBm
+[PHY RX END] Time=40.2762s Node=3 PacketSize=132
+[PHY RX END] Time=40.2762s Node=4 PacketSize=132
+[PHY RX BEGIN] Time=40.3294s Node=1 PacketSize=120 RSSI=-60.6571 dBm
+[PHY RX END] Time=40.3305s Node=1 PacketSize=120
+[PHY RX BEGIN] Time=40.436s Node=3 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=40.436s Node=0 PacketSize=100 RSSI=-63.2264 dBm
+[PHY RX END] Time=40.437s Node=3 PacketSize=100
+[PHY RX END] Time=40.437s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=42.1676s Node=3 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=42.1676s Node=0 PacketSize=100 RSSI=-70.2227 dBm
+[PHY RX END] Time=42.1686s Node=3 PacketSize=100
+[PHY RX END] Time=42.1686s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=42.2254s Node=2 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=42.2263s Node=2 PacketSize=92
+[PHY RX BEGIN] Time=42.2598s Node=1 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=42.2607s Node=1 PacketSize=92
+[PHY RX BEGIN] Time=42.3547s Node=3 PacketSize=100 RSSI=-62.7841 dBm
+[PHY RX BEGIN] Time=42.3547s Node=4 PacketSize=100 RSSI=-70.7949 dBm
+[PHY RX END] Time=42.3557s Node=3 PacketSize=100
+[PHY RX END] Time=42.3557s Node=4 PacketSize=100
+[PHY RX BEGIN] Time=42.3715s Node=4 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=42.3715s Node=0 PacketSize=100 RSSI=-62.8771 dBm
+[PHY RX END] Time=42.3725s Node=4 PacketSize=100
+[PHY RX END] Time=42.3725s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=44.0336s Node=2 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=44.0345s Node=2 PacketSize=92
+[PHY RX BEGIN] Time=44.0815s Node=3 PacketSize=100 RSSI=-69.9507 dBm
+[PHY RX BEGIN] Time=44.0815s Node=4 PacketSize=100 RSSI=-75.1464 dBm
+[PHY RX END] Time=44.0824s Node=3 PacketSize=100
+[PHY RX END] Time=44.0824s Node=4 PacketSize=100
+[PHY RX BEGIN] Time=44.1556s Node=1 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=44.1565s Node=1 PacketSize=92
+[PHY RX BEGIN] Time=44.2026s Node=4 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=44.2026s Node=0 PacketSize=100 RSSI=-70.3318 dBm
+[PHY RX END] Time=44.2036s Node=4 PacketSize=100
+[PHY RX END] Time=44.2036s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=44.4926s Node=3 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=44.4926s Node=0 PacketSize=100 RSSI=-75.9987 dBm
+[PHY RX END] Time=44.4936s Node=3 PacketSize=100
+[PHY RX END] Time=44.4936s Node=0 PacketSize=100
+
+[MOBILITY] Vehicle movement stopped. Time=45 s
+[POSITION] After movement | x=155 m | y=0 m | time=45.1 s
+[PHY RX BEGIN] Time=46.135s Node=2 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=46.1359s Node=2 PacketSize=92
+[PHY RX BEGIN] Time=46.3802s Node=3 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=46.3802s Node=0 PacketSize=100 RSSI=-76.9791 dBm
+[PHY RX END] Time=46.3812s Node=3 PacketSize=100
+[PHY RX END] Time=46.3812s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=46.4481s Node=4 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=46.4481s Node=0 PacketSize=100 RSSI=-72.5953 dBm
+[PHY RX BEGIN] Time=46.4487s Node=1 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=46.4491s Node=4 PacketSize=100
+[PHY RX END] Time=46.4491s Node=0 PacketSize=100
+[PHY RX END] Time=46.4496s Node=1 PacketSize=92
+[PHY RX BEGIN] Time=46.4927s Node=3 PacketSize=100 RSSI=-72.5953 dBm
+[PHY RX BEGIN] Time=46.4927s Node=4 PacketSize=100 RSSI=-76.9791 dBm
+[PHY RX END] Time=46.4937s Node=3 PacketSize=100
+[PHY RX END] Time=46.4937s Node=4 PacketSize=100
+[PHY RX BEGIN] Time=48.0325s Node=3 PacketSize=100 RSSI=-72.5953 dBm
+[PHY RX BEGIN] Time=48.0325s Node=4 PacketSize=100 RSSI=-76.9791 dBm
+[PHY RX END] Time=48.0334s Node=3 PacketSize=100
+[PHY RX END] Time=48.0334s Node=4 PacketSize=100
+[PHY RX BEGIN] Time=48.3059s Node=1 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=48.3068s Node=1 PacketSize=92
+[PHY RX BEGIN] Time=48.3401s Node=3 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=48.3401s Node=0 PacketSize=100 RSSI=-76.9791 dBm
+[PHY RX END] Time=48.3411s Node=3 PacketSize=100
+[PHY RX END] Time=48.3411s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=48.3784s Node=4 PacketSize=100 RSSI=-60.6571 dBm
+[PHY RX BEGIN] Time=48.3784s Node=0 PacketSize=100 RSSI=-72.5953 dBm
+[PHY RX END] Time=48.3794s Node=4 PacketSize=100
+[PHY RX END] Time=48.3794s Node=0 PacketSize=100
+[PHY RX BEGIN] Time=48.4093s Node=2 PacketSize=92 RSSI=-60.6571 dBm
+[PHY RX END] Time=48.4102s Node=2 PacketSize=92
+
+========== PER-SESSION NETWORK RESULTS ==========
+
+---------- SESSION 1 ----------
+Authentication status: SUCCESS
+Messages transmitted: 4
+Messages received: 4
+PDR: 100%
+Average network delay: 6.88915 ms
+Total received bytes: 455
+Cryptographic processing: 4.09813 ms
+Python worker round-trip: 8.30418 ms
+Authentication latency: 31.6547 ms
+Session key verified: YES
+Authentication payload throughput: 0.119098 Mbps
+S1_M1 | Bytes: 105 | Sent: 1 | Received: 1 | Delay: 3.6762 ms
+S1_M2 | Bytes: 138 | Sent: 1 | Received: 1 | Delay: 10.7201 ms
+S1_M3 | Bytes: 106 | Sent: 1 | Received: 1 | Delay: 4.0501 ms
+S1_M4 | Bytes: 106 | Sent: 1 | Received: 1 | Delay: 9.1102 ms
+
+---------- SESSION 2 ----------
+Authentication status: SUCCESS
+Messages transmitted: 4
+Messages received: 4
+PDR: 100%
+Average network delay: 9.19534 ms
+Total received bytes: 455
+Cryptographic processing: 3.51453 ms
+Python worker round-trip: 5.73531 ms
+Authentication latency: 40.2959 ms
+Session key verified: YES
+Authentication payload throughput: 0.0927284 Mbps
+S2_M1 | Bytes: 105 | Sent: 1 | Received: 1 | Delay: 12.5966 ms
+S2_M2 | Bytes: 138 | Sent: 1 | Received: 1 | Delay: 7.7001 ms
+S2_M3 | Bytes: 106 | Sent: 1 | Received: 1 | Delay: 6.2101 ms
+S2_M4 | Bytes: 106 | Sent: 1 | Received: 1 | Delay: 10.2746 ms
+
+CSV saved: /home/joynur-rahman/umape-authentication-handover/ns3_integration/results/distance_route_aware_130m_run1.csv
