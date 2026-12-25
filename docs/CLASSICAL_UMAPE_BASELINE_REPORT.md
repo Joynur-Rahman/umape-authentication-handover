@@ -100,10 +100,11 @@ These results establish message transport and payload integrity.
 They should not be interpreted as 30 complete cryptographic
 authentication sessions.
 
-## 7. Distance and Receiver Sensitivity
+## 7. Static Distance and Receiver-Sensitivity Characterization
 
-The tested topology uses Vehicle, UAV and RSU nodes in a static
-linear arrangement.
+The earlier distance experiment used a static linear topology with
+Vehicle, UAV and RSU nodes. It is separate from the mobile two-UAV
+experiment documented in Section 8.
 
 At the original receiver setting of -86 dBm:
 - Successful authentication was observed at 68 m in 5/5 runs.
@@ -122,33 +123,165 @@ At the experimental receiver setting of -87 dBm:
 The -87 dBm experiment is a separate PHY sensitivity analysis.
 The original -86 dBm setting remains the classical baseline.
 
-The results characterize this simulated configuration and do not
-establish real-world UAV communication range.
+These results characterize the configured propagation and PHY models.
+They do not establish real-world UAV communication range.
 
-## 8. Experimental Limitations
+## 8. Two-UAV Mobility: Distance-Triggered Full Re-authentication (Stage 7)
 
-1. The network integration is a hybrid Python/NS-3 co-simulation.
-   It is not a fully distributed deployment.
-2. The current topology is static and does not yet model UAV
-   mobility or authentication handover.
-3. The repeated NS-3 delivery experiments measure transport and
-   payload integrity, not a complete authentication session in
-   every repetition.
-4. The distance and receiver-sensitivity results apply to the
-   configured propagation and PHY models.
-5. Functional tests and benchmarks do not constitute formal
+### 8.1 Experimental objective and protocol scope
+
+Stage 7 extends the classical UMAPE implementation with a mobile
+five-node NS-3 scenario:
+
+- Vehicle
+- UAV-1 and RSU-1
+- UAV-2 and RSU-2
+
+The original UMAPE M1-M4 authentication message flow was retained.
+A distance-based coordinator rule selects when to initiate a second
+full UMAPE authentication with UAV-2. The distance-selection rule is
+an experimental mobility extension; it is not a handover mechanism
+specified by the original UMAPE paper.
+
+This experiment therefore evaluates:
+
+**Original UMAPE authentication + distance-triggered UAV selection +
+full re-authentication with the target UAV.**
+
+It does not yet evaluate the proposed optimized or PQC-assisted
+authentication-handover protocol.
+
+### 8.2 Mobility and trigger configuration
+
+- Vehicle initial position: x = 20 m
+- UAV-1 position: x = 0 m
+- UAV-2 position: x = 120 m
+- Vehicle speed: 5 m/s
+- Vehicle movement starts at simulation time: 18.0 s
+- UAV-2 eligibility bound in the coordinator rule: 70 m
+- Target-selection margin: UAV-2 must be at least 10 m closer than UAV-1
+- Trigger condition: distance(vehicle, UAV-2) <= 70 m and
+  distance(vehicle, UAV-2) + 10 m < distance(vehicle, UAV-1)
+
+The 70 m value is a configured simulation eligibility threshold for
+this experiment. It should not be interpreted as a measured or
+guaranteed real-world communication range.
+
+### 8.3 Observed mobility trigger
+
+The trigger occurred once at simulation time 27.25 s:
+
+| Measurement | Value |
+|---|---:|
+| Vehicle-to-UAV-1 distance | 66.25 m |
+| Vehicle-to-UAV-2 distance | 53.75 m |
+| UAV-2 distance advantage | 12.50 m |
+| Trigger condition | Satisfied |
+
+The coordinator then started Session 2 using the existing UAV-2
+authentication path.
+
+### 8.4 Stage 7 authentication results
+
+This is one successful simulation run. Each session carries four
+authentication messages; the 100% PDR below is 4/4 messages for that
+session, not a multi-run reliability estimate.
+
+| Metric | Session 1 (UAV-1) | Session 2 (UAV-2) |
+|---|---:|---:|
+| Authentication status | SUCCESS | SUCCESS |
+| Messages transmitted | 4 | 4 |
+| Messages received | 4 | 4 |
+| Authentication-message PDR | 100% | 100% |
+| Received authentication payload | 455 bytes | 455 bytes |
+| Average network delay | 6.88915 ms | 9.20532 ms |
+| Cryptographic processing | 4.73464 ms | 4.45305 ms |
+| Python worker round-trip | 7.28350 ms | 7.16165 ms |
+| End-to-end authentication latency | 32.2912 ms | 41.2743 ms |
+| Session-key verification | YES | YES |
+
+Per-message network delays:
+
+| Message | Session 1 | Session 2 |
+|---|---:|---:|
+| M1 | 3.6762 ms | 12.6565 ms |
+| M2 | 10.7201 ms | 7.7801 ms |
+| M3 | 4.0501 ms | 6.2701 ms |
+| M4 | 9.1102 ms | 10.1145 ms |
+
+The run confirms that both full authentication sessions completed
+successfully in the simulated mobile topology, with session-key
+verification reported for both. The higher Session 2 latency is an
+observation from this run only; repeated controlled experiments are
+required before attributing the difference to distance or mobility.
+
+The program also reports 0.117565 Mbps for Session 1 and 0.0909313 Mbps
+for Session 2. These values are derived from received authentication
+payload bytes over the authentication measurement interval. They are
+not user-plane application throughput measurements because a separate
+continuous service-data flow has not yet been added.
+
+Run output:
+- ns3_integration/results/umape_two_uav_mobility_stage7_handover.csv
+
+### 8.5 Interpretation
+
+Stage 7 demonstrates a working distance-triggered change from the
+UAV-1 authentication path to the UAV-2 authentication path. The
+coordinator initiates a complete M1-M4 UMAPE re-authentication with
+the target UAV after the distance rule is met.
+
+This is an application-level serving-UAV selection and
+re-authentication experiment over the simulated ad hoc network. It
+does not represent Wi-Fi access-point reassociation, nor does it yet
+measure application-service interruption or continuity.
+
+## 9. Experimental Limitations and Remaining Work
+
+1. The network integration is a hybrid Python/NS-3 co-simulation,
+   not a fully distributed deployment.
+2. Stage 7 currently has one reported mobility run and one trigger
+   point. Repeated runs with controlled seeds are needed for robust
+   latency, PDR and success-rate estimates.
+3. A systematic mobile distance sweep across multiple UAV separations,
+   vehicle speeds and trigger thresholds has not yet been completed.
+4. The 70 m condition is an experiment configuration parameter,
+   not a real-world UAV coverage claim.
+5. The current PDR values refer to the four authentication messages
+   in each session. There is no separate continuous user-data flow.
+6. Application-service continuity, packet loss during a serving-UAV
+   change, and handover interruption time have not yet been measured.
+7. The reported payload-throughput values describe authentication
+   payload over the authentication interval, not user-plane throughput.
+8. Both Stage 7 sessions use the complete original UMAPE M1-M4 flow.
+   The optimized authentication-handover protocol and its PQC variant
+   have not yet been implemented or evaluated in this experiment.
+9. Functional tests and benchmarks do not constitute formal
    cryptographic security proofs.
-6. Network throughput values from different experiment scripts
-   should not be compared until their measurement windows and
-   calculation methods are standardized.
+10. Static receiver-sensitivity results in Section 7 and mobile
+    distance-trigger results in Section 8 are different experiments
+    and should not be merged into a single range claim.
 
-## 9. Research Baseline
+## 10. Research Baseline and Next Steps
 
-The classical UMAPE implementation and its initial performance
-characterization provide the reference for the next research phase:
+The classical reference now includes:
 
-Mobility-Aware Authentication Handover for UMAPE.
+1. Python-only authentication and cryptographic benchmarks.
+2. Static NS-3 message-transport and receiver-sensitivity experiments.
+3. A two-UAV mobile scenario in which distance triggers full classical
+   UMAPE re-authentication with the target UAV.
 
-The extension will be evaluated separately against this baseline
-using authentication latency, handover latency, message overhead,
-session-key continuity, packet delivery and mobility scenarios.
+The next evaluation steps are:
+
+1. Run controlled repetitions of the two-UAV mobility experiment.
+2. Sweep UAV separation, vehicle speed and distance-trigger settings.
+3. Add continuous service traffic and measure packet delivery and
+   handover interruption around the serving-UAV change.
+4. Implement the proposed authentication-handover extension.
+5. Compare full UMAPE re-authentication and the proposed extension
+   under identical topology, mobility, traffic and seed conditions,
+   including authentication latency, computation, message overhead,
+   PDR and service interruption.
+
+The mobile classical experiment is a baseline for that comparison,
+not evidence that the optimized handover protocol is already complete.
