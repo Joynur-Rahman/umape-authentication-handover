@@ -72,6 +72,26 @@ struct StageStats
     double delayMs = 0.0;
 };
 
+struct AuthSessionState
+{
+    bool started = false;
+    bool authenticated = false;
+    bool failed = false;
+
+    Time authStart = Seconds(0);
+    Time authCompletion = Seconds(0);
+    EventId timeoutEvent;
+
+    std::string status = "NOT_STARTED";
+
+    Time firstSend = Seconds(0);
+    Time lastReceive = Seconds(0);
+    uint32_t totalBytes = 0;
+
+    double totalCryptoProcessingMs = 0.0;
+    double totalWorkerRoundTripMs = 0.0;
+};
+
 class UMAPECoordinator : public Application
 {
 public:
@@ -147,22 +167,33 @@ private:
     Time m_lastReceive;
     Time m_authStart;
     Time m_authCompletion;
-    EventId m_authTimeoutEvent;
-    std::string m_authStatus = "NOT_STARTED";
     double m_totalCryptoProcessingMs = 0.0;
     double m_totalWorkerRoundTripMs = 0.0;
 
     std::map<std::string, double> m_processingTimes;
     std::map<std::string, double> m_workerRoundTripTimes;
 
-    bool m_started = false;
-    bool m_authenticated = false;
-    bool m_failed = false;
+    // Independent state for each UAV authentication session.
+    std::map<uint32_t, AuthSessionState> m_sessions;
+
+    bool m_handoverStarted = false;
 
     uint32_t m_totalBytes = 0;
 
     // Active authentication session: 1 = UAV-1, 2 = UAV-2.
     uint32_t m_activeSession = 1;
+
+    AuthSessionState& GetSession(uint32_t sessionId)
+    {
+        return m_sessions[sessionId];
+    }
+
+    std::string SessionKey(
+        uint32_t sessionId,
+        const std::string& name) const
+    {
+        return "S" + std::to_string(sessionId) + "_" + name;
+    }
 
     std::string SessionKey(const std::string& name) const
     {
@@ -386,6 +417,15 @@ private:
         Simulator::Schedule(
             Seconds(16.0),
             &UMAPECoordinator::StartAuthentication,
+            this,
+            uint32_t(1)
+        );
+
+        // Begin checking for a target-UAV change shortly after
+        // vehicle movement starts at simulation time 18.0 seconds.
+        Simulator::Schedule(
+            Seconds(17.25),
+            &UMAPECoordinator::CheckHandover,
             this
         );
     }
@@ -423,28 +463,43 @@ private:
         }
     }
 
-    void StartAuthentication()
+    void StartAuthentication(uint32_t sessionId)
     {
-        if (m_failed)
+        AuthSessionState& session = GetSession(sessionId);
+
+        if (session.failed || session.authenticated)
             return;
+
+        m_activeSession = sessionId;
 
         try
         {
-            std::cout << "\n========== STARTING UMAPE ==========\n";
+            std::cout
+                << "\n========== STARTING UMAPE SESSION "
+                << sessionId << " ==========\n";
 
             // Authentication latency starts before M1 generation.
-            m_authStart = Simulator::Now();
-            m_authStatus = "IN_PROGRESS";
+            session.started = true;
+            session.authStart = Simulator::Now();
+            session.status = "IN_PROGRESS";
 
-            m_authTimeoutEvent = Simulator::Schedule(
+            // Temporary compatibility with the existing single-session
+            // timeout and reporting code.
+            m_authStart = session.authStart;
+
+            session.timeoutEvent = Simulator::Schedule(
                 Seconds(5.0),
                 &UMAPECoordinator::AuthenticationTimeout,
-                this
+                this,
+                sessionId
             );
 
             auto wallStart = std::chrono::steady_clock::now();
 
-            std::string response = m_worker.Request("START_UAV1");
+            const std::string operation =
+                (sessionId == 1) ? "START_UAV1" : "START_UAV2";
+
+            std::string response = m_worker.Request(operation);
 
             auto wallEnd = std::chrono::steady_clock::now();
 
@@ -471,11 +526,17 @@ private:
                     response, "payload")
             );
 
-            m_processingTimes[SessionKey("START")] = cryptoMs;
-            m_workerRoundTripTimes[SessionKey("START")] = workerMs;
+            const std::string startKey =
+                SessionKey(sessionId, "START");
 
-             m_totalCryptoProcessingMs += cryptoMs;
-             m_totalWorkerRoundTripMs += workerMs;
+            m_processingTimes[startKey] = cryptoMs;
+            m_workerRoundTripTimes[startKey] = workerMs;
+
+            session.totalCryptoProcessingMs += cryptoMs;
+            session.totalWorkerRoundTripMs += workerMs;
+
+            m_totalCryptoProcessingMs += cryptoMs;
+            m_totalWorkerRoundTripMs += workerMs;
 
              std::cout
                 << "[LATENCY] M1 generation: "
@@ -483,21 +544,110 @@ private:
                 << "[TCP] START round trip: "
                 << workerMs << " ms\n";
 
-            m_started = true;
 
             // Simulate Vehicle processing before transmitting M1.
+            Ptr<Socket> initialSocket =
+                (sessionId == 1) ? m_vehicleTx : m_vehicleTxUav2;
+
             Simulator::Schedule(
                 Seconds(cryptoMs / 1000.0),
                 &UMAPECoordinator::SendMessage,
                 this,
+                sessionId,
                 std::string("M1"),
-                m_vehicleTx,
+                initialSocket,
                 payload
             );
         }
         catch (const std::exception& e)
         {
-            Fail(e.what());
+            Fail(sessionId, e.what());
+        }
+    }
+
+    void CheckHandover()
+    {
+        if (m_handoverStarted)
+            return;
+
+        AuthSessionState& session1 = GetSession(1);
+
+        // Do not change serving UAV before the original session succeeds.
+        if (session1.failed)
+            return;
+
+        // If authentication is still running, check again.
+        if (!session1.authenticated)
+        {
+            if (Simulator::Now() < Seconds(44.0))
+            {
+                Simulator::Schedule(
+                    Seconds(0.25),
+                    &UMAPECoordinator::CheckHandover,
+                    this
+                );
+            }
+            return;
+        }
+
+        Ptr<MobilityModel> vehicleMobility =
+            m_vehicle->GetObject<MobilityModel>();
+
+        Ptr<MobilityModel> uav1Mobility =
+            m_uav->GetObject<MobilityModel>();
+
+        Ptr<MobilityModel> uav2Mobility =
+            m_uav2->GetObject<MobilityModel>();
+
+        if (!vehicleMobility || !uav1Mobility || !uav2Mobility)
+        {
+            std::cerr << "[HANDOVER] Mobility model unavailable.\n";
+            return;
+        }
+
+        const Vector vehiclePosition = vehicleMobility->GetPosition();
+        const Vector uav1Position = uav1Mobility->GetPosition();
+        const Vector uav2Position = uav2Mobility->GetPosition();
+
+        const double distanceToUav1 =
+            CalculateDistance(vehiclePosition, uav1Position);
+
+        const double distanceToUav2 =
+            CalculateDistance(vehiclePosition, uav2Position);
+
+        // Trigger target-UAV authentication only when UAV-2 is
+        // reachable and meaningfully closer than UAV-1.
+        const bool uav2Reachable = distanceToUav2 <= 70.0;
+        const bool uav2IsCloser =
+            (distanceToUav2 + 10.0) < distanceToUav1;
+
+        if (uav2Reachable && uav2IsCloser)
+        {
+            m_handoverStarted = true;
+
+            std::cout
+                << "\n========== MOBILITY HANDOVER TRIGGER ==========\n"
+                << "Simulation time: "
+                << Simulator::Now().GetSeconds() << " s\n"
+                << "Vehicle-to-UAV-1 distance: "
+                << distanceToUav1 << " m\n"
+                << "Vehicle-to-UAV-2 distance: "
+                << distanceToUav2 << " m\n"
+                << "Starting full UMAPE re-authentication with UAV-2.\n"
+                << "===============================================\n";
+
+            StartAuthentication(2);
+            return;
+        }
+
+        // Continue monitoring until the vehicle stops moving.
+        if (Simulator::Now() < Seconds(44.0))
+        {
+            Simulator::Schedule(
+                Seconds(0.25),
+                &UMAPECoordinator::CheckHandover,
+                this
+            );
         }
     }
 
@@ -512,11 +662,14 @@ private:
     }
 
     void SendMessage(
+        uint32_t sessionId,
         const std::string& name,
         Ptr<Socket> socket,
         std::vector<uint8_t> payload)
     {
-        if (m_failed || m_authenticated)
+        AuthSessionState& session = GetSession(sessionId);
+
+        if (session.failed || session.authenticated)
             return;
 
         Ptr<Packet> packet = Create<Packet>(
@@ -543,22 +696,23 @@ private:
 	    );
 	}
 
-        const std::string key = SessionKey(name);
+        const std::string key = SessionKey(sessionId, name);
         StageStats& stage = m_stats[key];
 
         stage.sent = true;
         stage.size = payload.size();
 
         const std::string uavName =
-            (m_activeSession == 1) ? "UAV-1" : "UAV-2";
+            (sessionId == 1) ? "UAV-1" : "UAV-2";
         const std::string rsuName =
-            (m_activeSession == 1) ? "RSU-1" : "RSU-2";
+            (sessionId == 1) ? "RSU-1" : "RSU-2";
 
         if (name == "M1")
         {
             stage.sender = "Vehicle";
             stage.receiver = uavName;
-            m_firstSend = Simulator::Now();
+            session.firstSend = Simulator::Now();
+            m_firstSend = session.firstSend;
         }
         else if (name == "M2")
         {
@@ -586,10 +740,15 @@ private:
             << " seconds\n";
     }
 
-    std::vector<uint8_t> ReceivePayload(Ptr<Socket> socket)
+    std::vector<uint8_t> ReceivePayload(
+        Ptr<Socket> socket,
+        Address* sender = nullptr)
     {
         Address from;
         Ptr<Packet> packet = socket->RecvFrom(from);
+
+        if (sender)
+            *sender = from;
 
         if (!packet)
             throw std::runtime_error("Empty UDP packet");
@@ -606,27 +765,44 @@ private:
         return payload;
     }
 
-    void RecordReception(const std::string& name, uint32_t size)
+    void RecordReception(
+        uint32_t sessionId,
+        const std::string& name,
+        uint32_t size)
     {
-        const std::string key = SessionKey(name);
+        const std::string key = SessionKey(sessionId, name);
+        AuthSessionState& session = GetSession(sessionId);
 
         m_stats[key].received = true;
 
+        auto sendTime = m_sendTimes.find(key);
+        if (sendTime == m_sendTimes.end())
+        {
+            throw std::runtime_error(
+                "Reception has no matching send timestamp: " + key
+            );
+        }
+
         m_stats[key].delayMs =
-            (Simulator::Now() - m_sendTimes.at(key)).GetSeconds()
+            (Simulator::Now() - sendTime->second).GetSeconds()
             * 1000.0;
 
+        session.lastReceive = Simulator::Now();
+        session.totalBytes += size;
+
+        // Preserve aggregate counters for the existing report.
         m_lastReceive = Simulator::Now();
         m_totalBytes += size;
 
         std::cout
-            << "\n[RECEIVED] " << name
+            << "\\n[RECEIVED] " << key
             << " | " << size << " bytes"
             << " | Network delay: "
-            << m_stats[key].delayMs << " ms\n";
+            << m_stats[key].delayMs << " ms\\n";
     }
 
-    void ProcessMessage(
+        void ProcessMessage(
+        uint32_t sessionId,
         const std::string& operation,
         const std::string& expectedMessage,
         const std::string& nextMessage,
@@ -634,14 +810,19 @@ private:
         const std::string& receivedName,
         Ptr<Socket> receiveSocket)
     {
-        if (m_failed || m_authenticated)
+        const AuthSessionState& currentSession =
+            GetSession(sessionId);
+
+        if (currentSession.failed || currentSession.authenticated)
             return;
+
+        m_activeSession = sessionId;
 
         try
         {
             auto received = ReceivePayload(receiveSocket);
 
-            RecordReception(receivedName, received.size());
+            RecordReception(sessionId, receivedName, received.size());
 
             std::cout
                 << "[PYTHON] Invoking "
@@ -692,10 +873,15 @@ private:
                     response, "processing_ms"
                 );
 
-            const std::string metricKey = SessionKey(operation);
+            const std::string metricKey =
+                SessionKey(sessionId, operation);
 
             m_processingTimes[metricKey] = cryptoMs;
             m_workerRoundTripTimes[metricKey] = processingMs;
+
+            AuthSessionState& session = GetSession(sessionId);
+            session.totalCryptoProcessingMs += cryptoMs;
+            session.totalWorkerRoundTripMs += processingMs;
 
             m_totalCryptoProcessingMs += cryptoMs;
             m_totalWorkerRoundTripMs += processingMs;
@@ -709,6 +895,7 @@ private:
                 Seconds(cryptoMs / 1000.0),
                 &UMAPECoordinator::SendMessage,
                 this,
+                sessionId,
                 nextMessage,
                 nextSocket,
                 nextPayload
@@ -716,64 +903,93 @@ private:
         }
         catch (const std::exception& e)
         {
-            Fail(e.what());
+            Fail(sessionId, e.what());
         }
     }
 
     void ReceiveM1(Ptr<Socket> socket)
     {
+        const uint32_t sessionId =
+            (socket == m_uav2RxM1) ? 2 : 1;
+
         Ptr<Socket> nextSocket =
             (socket == m_uav2RxM1) ? m_uav2TxRSU : m_uavTxRSU;
 
         ProcessMessage(
-            "RECEIVE_M1", "M2", "M2",
+            sessionId, "RECEIVE_M1", "M2", "M2",
             nextSocket, "M1", socket
         );
     }
 
     void ReceiveM2(Ptr<Socket> socket)
     {
+        const uint32_t sessionId =
+            (socket == m_rsu2Rx) ? 2 : 1;
+
         Ptr<Socket> nextSocket =
             (socket == m_rsu2Rx) ? m_rsu2Tx : m_rsuTx;
 
         ProcessMessage(
-            "RECEIVE_M2", "M3", "M3",
+            sessionId, "RECEIVE_M2", "M3", "M3",
             nextSocket, "M2", socket
         );
     }
 
     void ReceiveM3(Ptr<Socket> socket)
     {
+        const uint32_t sessionId =
+            (socket == m_uav2RxM3) ? 2 : 1;
+
         Ptr<Socket> nextSocket =
             (socket == m_uav2RxM3) ? m_uav2TxVehicle : m_uavTxVehicle;
 
         ProcessMessage(
-            "RECEIVE_M3", "M4", "M4",
+            sessionId, "RECEIVE_M3", "M4", "M4",
             nextSocket, "M3", socket
         );
     }
 
     void ReceiveM4(Ptr<Socket> socket)
     {
-        if (m_failed || m_authenticated)
-            return;
+        uint32_t sessionId = 0;
 
         try
         {
-            auto received = ReceivePayload(socket);
+            Address sender;
+            auto received = ReceivePayload(socket, &sender);
 
-            RecordReception("M4", received.size());
+            if (!InetSocketAddress::IsMatchingType(sender))
+                throw std::runtime_error(
+                    "M4 sender is not an IPv4 UDP endpoint"
+                );
+
+            Ipv4Address source =
+                InetSocketAddress::ConvertFrom(sender).GetIpv4();
+
+            if (source == m_uavAddress)
+                sessionId = 1;
+            else if (source == m_uav2Address)
+                sessionId = 2;
+            else
+                throw std::runtime_error(
+                    "M4 received from an unrecognized UAV address"
+                );
+
+            AuthSessionState& session = GetSession(sessionId);
+
+            if (session.failed || session.authenticated)
+                return;
+
+            m_activeSession = sessionId;
+            RecordReception(sessionId, "M4", received.size());
 
             std::cout
-                << "[PYTHON] Invoking RECEIVE_M4 after UDP reception.\n";
+                << "[PYTHON] Invoking RECEIVE_M4 for session "
+                << sessionId << ".\n";
 
             auto start = std::chrono::steady_clock::now();
-
-            std::string response = m_worker.Request(
-                "RECEIVE_M4",
-                &received
-            );
-
+            std::string response =
+                m_worker.Request("RECEIVE_M4", &received);
             auto end = std::chrono::steady_clock::now();
 
             double workerMs =
@@ -787,101 +1003,128 @@ private:
                     == std::string::npos
                 && response.find("\"authentication\":\"SUCCESS\"")
                     == std::string::npos)
-            {
                 throw std::runtime_error(
                     "Final authentication unsuccessful"
                 );
-            }
 
             if (response.find("\"session_key_match\": true")
                     == std::string::npos
                 && response.find("\"session_key_match\":true")
                     == std::string::npos)
-            {
                 throw std::runtime_error(
                     "Session key agreement not confirmed"
                 );
-            }
+
+            if (sessionId == 2
+                && response.find("\"fresh_session_key\": true")
+                    == std::string::npos
+                && response.find("\"fresh_session_key\":true")
+                    == std::string::npos)
+                throw std::runtime_error(
+                    "UAV-2 session key freshness not confirmed"
+                );
 
             double cryptoMs =
                 UmapeWorkerClient::GetJsonNumber(
                     response, "processing_ms"
                 );
 
-            m_processingTimes[SessionKey("RECEIVE_M4")] = cryptoMs;
-            m_workerRoundTripTimes[SessionKey("RECEIVE_M4")] = workerMs;
+            const std::string metricKey =
+                SessionKey(sessionId, "RECEIVE_M4");
+
+            m_processingTimes[metricKey] = cryptoMs;
+            m_workerRoundTripTimes[metricKey] = workerMs;
+
+            session.totalCryptoProcessingMs += cryptoMs;
+            session.totalWorkerRoundTripMs += workerMs;
 
             m_totalCryptoProcessingMs += cryptoMs;
             m_totalWorkerRoundTripMs += workerMs;
 
-            std::cout
-                << "[LATENCY] Vehicle M4 verification: "
-                << cryptoMs << " ms\n"
-                << "[TCP] RECEIVE_M4 round trip: "
-                << workerMs << " ms\n";
-
-            // Authentication completes only after vehicle processing.
             Simulator::Schedule(
                 Seconds(cryptoMs / 1000.0),
                 &UMAPECoordinator::FinalizeAuthentication,
-                this
+                this,
+                sessionId
             );
         }
         catch (const std::exception& e)
         {
-            Fail(e.what());
+            if (sessionId != 0)
+                Fail(sessionId, e.what());
+            else
+                std::cerr << "[M4 ERROR] " << e.what() << "\n";
         }
     }
-    void AuthenticationTimeout()
+
+        void AuthenticationTimeout(uint32_t sessionId)
     {
-        if (m_failed || m_authenticated)
+        AuthSessionState& session = GetSession(sessionId);
+
+        if (session.failed || session.authenticated)
             return;
 
-        m_failed = true;
-        m_authStatus = "TIMEOUT";
+        session.failed = true;
+        session.status = "TIMEOUT";
+
 
         std::cerr
-            << "\n[AUTHENTICATION TIMEOUT] "
-            << "Authentication did not complete within 5 seconds.\n";
+            << "\n[AUTHENTICATION TIMEOUT] Session "
+            << sessionId
+            << " did not complete within 5 seconds.\n";
     }
-    void FinalizeAuthentication()
+
+        void FinalizeAuthentication(uint32_t sessionId)
     {
-        if (m_failed || m_authenticated)
+        AuthSessionState& session = GetSession(sessionId);
+
+        if (session.failed || session.authenticated)
             return;
 
-        m_authCompletion = Simulator::Now();
-        m_authenticated = true;
-        m_authStatus = "SUCCESS";
-        m_authTimeoutEvent.Cancel();
+        session.authCompletion = Simulator::Now();
+        session.authenticated = true;
+        session.status = "SUCCESS";
+        session.timeoutEvent.Cancel();
+
+        m_authCompletion = session.authCompletion;
+
         double authLatencyMs =
-            (m_authCompletion - m_authStart).GetSeconds()
+            (session.authCompletion - session.authStart).GetSeconds()
             * 1000.0;
 
         std::cout
             << "\n====================================\n"
-            << "AUTHENTICATION SUCCESS\n"
+            << "AUTHENTICATION SUCCESS - SESSION "
+            << sessionId << "\n"
             << "SESSION KEY AGREEMENT VERIFIED\n"
-            << "====================================\n";
-
-        std::cout
-            << "[LATENCY] End-to-end authentication latency: "
+            << "====================================\n"
+            << "[LATENCY] Session " << sessionId
+            << " end-to-end authentication latency: "
             << authLatencyMs << " ms\n";
     }
-    void Fail(const std::string& reason)
+
+        void Fail(uint32_t sessionId, const std::string& reason)
     {
-        if (m_failed || m_authenticated)
+        AuthSessionState& session = GetSession(sessionId);
+
+        if (session.failed || session.authenticated)
             return;
 
-        m_failed = true;
-        m_authStatus = "FAILED";
-        m_authTimeoutEvent.Cancel();
-        std::cerr
-            << "\n[AUTHENTICATION FAILED] "
-            << reason << "\n";
+        session.failed = true;
+        session.status = "FAILED";
+        session.timeoutEvent.Cancel();
+
 
         std::cerr
-            << "[COORDINATOR] No further messages will be generated.\n";
+            << "\n[AUTHENTICATION FAILED] Session "
+            << sessionId << ": " << reason << "\n";
+
+        std::cerr
+            << "[COORDINATOR] Session "
+            << sessionId
+            << " will not generate further messages.\n";
     }
+
 
 public:
 
@@ -889,103 +1132,156 @@ public:
     {
         std::ofstream csv(resultFile);
 
-        csv << "Message,Sender,Receiver,SizeBytes,"
-            << "Sent,Received,NetworkDelayMs\n";
+        if (!csv.is_open())
+        {
+            throw std::runtime_error(
+                "Cannot open results file: " + resultFile
+            );
+        }
 
-        uint32_t tx = 0;
-        uint32_t rx = 0;
-        double totalDelay = 0.0;
+        csv << "SessionId,Message,Sender,Receiver,SizeBytes,"
+            << "Sent,Received,NetworkDelayMs,PDRPercent,"
+            << "AverageNetworkDelayMs,TotalReceivedBytes,"
+            << "CryptoProcessingMs,WorkerRoundTripMs,"
+            << "AuthenticationLatencyMs,AuthenticationStatus,"
+            << "SessionKeyVerified,AuthenticationPayloadThroughputMbps\n";
 
         std::cout
-            << "\n========== NETWORK-COUPLED RESULTS ==========\n";
+            << "\n========== PER-SESSION NETWORK RESULTS ==========\n";
 
-        for (auto& item : m_stats)
+        for (uint32_t sessionId = 1; sessionId <= 2; ++sessionId)
         {
-            const std::string& name = item.first;
-            StageStats& s = item.second;
+            const auto sessionIt = m_sessions.find(sessionId);
 
-            tx += s.sent ? 1 : 0;
-            rx += s.received ? 1 : 0;
+            AuthSessionState emptySession;
+            const AuthSessionState& session =
+                (sessionIt != m_sessions.end())
+                    ? sessionIt->second
+                    : emptySession;
 
-            if (s.received)
-                totalDelay += s.delayMs;
+            const std::string prefix =
+                "S" + std::to_string(sessionId) + "_";
+
+            uint32_t tx = 0;
+            uint32_t rx = 0;
+            double totalDelay = 0.0;
+            uint32_t messageCount = 0;
+
+            for (const auto& item : m_stats)
+            {
+                if (item.first.rfind(prefix, 0) != 0)
+                    continue;
+
+                const StageStats& stage = item.second;
+
+                tx += stage.sent ? 1 : 0;
+                rx += stage.received ? 1 : 0;
+                messageCount++;
+
+                if (stage.received)
+                    totalDelay += stage.delayMs;
+            }
+
+            const double pdr = tx
+                ? static_cast<double>(rx) / tx * 100.0
+                : 0.0;
+
+            const double averageDelay = rx
+                ? totalDelay / rx
+                : 0.0;
+
+            const double duration =
+                (session.lastReceive > session.firstSend)
+                    ? (session.lastReceive - session.firstSend).GetSeconds()
+                    : 0.0;
+
+            const double throughput = duration > 0.0
+                ? (session.totalBytes * 8.0)
+                    / duration / 1000000.0
+                : 0.0;
+
+            const double authenticationLatency =
+                session.authenticated
+                    ? (session.authCompletion - session.authStart)
+                        .GetSeconds() * 1000.0
+                    : 0.0;
 
             std::cout
-                << name
-                << " | Bytes: " << s.size
-                << " | Sent: " << s.sent
-                << " | Received: " << s.received
-                << " | Delay: " << s.delayMs << " ms\n";
+                << "\n---------- SESSION " << sessionId
+                << " ----------\n"
+                << "Authentication status: " << session.status
+                << "\nMessages transmitted: " << tx
+                << "\nMessages received: " << rx
+                << "\nPDR: " << pdr << "%"
+                << "\nAverage network delay: " << averageDelay << " ms"
+                << "\nTotal received bytes: " << session.totalBytes
+                << "\nCryptographic processing: "
+                << session.totalCryptoProcessingMs << " ms"
+                << "\nPython worker round-trip: "
+                << session.totalWorkerRoundTripMs << " ms"
+                << "\nAuthentication latency: "
+                << authenticationLatency << " ms"
+                << "\nSession key verified: "
+                << (session.authenticated ? "YES" : "NO")
+                << "\nAuthentication payload throughput: "
+                << throughput << " Mbps\n";
 
-            csv << name << ","
-                << s.sender << ","
-                << s.receiver << ","
-                << s.size << ","
-                << s.sent << ","
-                << s.received << ","
-                << s.delayMs << "\n";
+            // Write a placeholder row if this session never sent a message.
+            if (messageCount == 0)
+            {
+                csv << sessionId
+                    << ",NO_MESSAGES,,,,0,0,0,"
+                    << pdr << "," << averageDelay << ","
+                    << session.totalBytes << ","
+                    << session.totalCryptoProcessingMs << ","
+                    << session.totalWorkerRoundTripMs << ","
+                    << authenticationLatency << ","
+                    << session.status << ","
+                    << (session.authenticated ? "YES" : "NO") << ","
+                    << throughput << "\n";
+
+                continue;
+            }
+
+            // Each message row carries its session's summary metrics.
+            for (const auto& item : m_stats)
+            {
+                if (item.first.rfind(prefix, 0) != 0)
+                    continue;
+
+                const StageStats& stage = item.second;
+
+                csv << sessionId << ","
+                    << item.first << ","
+                    << stage.sender << ","
+                    << stage.receiver << ","
+                    << stage.size << ","
+                    << (stage.sent ? 1 : 0) << ","
+                    << (stage.received ? 1 : 0) << ","
+                    << stage.delayMs << ","
+                    << pdr << ","
+                    << averageDelay << ","
+                    << session.totalBytes << ","
+                    << session.totalCryptoProcessingMs << ","
+                    << session.totalWorkerRoundTripMs << ","
+                    << authenticationLatency << ","
+                    << session.status << ","
+                    << (session.authenticated ? "YES" : "NO") << ","
+                    << throughput << "\n";
+
+                std::cout
+                    << item.first
+                    << " | Bytes: " << stage.size
+                    << " | Sent: " << stage.sent
+                    << " | Received: " << stage.received
+                    << " | Delay: " << stage.delayMs << " ms\n";
+            }
         }
 
-        double pdr = tx
-            ? static_cast<double>(rx) / tx * 100.0
-            : 0.0;
-
-        double avgDelay = rx
-            ? totalDelay / rx
-            : 0.0;
-
-        double duration = 0.0;
-
-        if (rx > 0)
-        {
-            duration =
-                (m_lastReceive - m_firstSend).GetSeconds();
-        }
-
-        double throughput = duration > 0
-            ? (m_totalBytes * 8.0) / duration / 1000000.0
-            : 0.0;
-
-        std::cout
-            << "\nMessages transmitted: " << tx
-            << "\nMessages received: " << rx
-            << "\nPDR: " << pdr << "%"
-            << "\nAverage network delay: " << avgDelay << " ms"
-            << "\nAuthentication status: " << m_authStatus
-            << "\nAuthentication success: "
-            << (m_authenticated ? "YES" : "NO")
-            << "\nSession key agreement: "
-            << (m_authenticated ? "YES" : "NO")
-            << "\nApplication payload throughput: "
-            << throughput << " Mbps\n";
-        double authLatencyMs = m_authenticated
-            ? (m_authCompletion - m_authStart).GetSeconds() * 1000.0
-            : 0.0;
-
-        std::cout
-            << "\n========== CRYPTOGRAPHIC PROCESSING ==========\n";
-
-        for (const auto& item : m_processingTimes)
-        {
-            std::cout
-                << item.first << ": "
-                << item.second << " ms\n";
-        }
-
-        std::cout
-            << "Total cryptographic processing: "
-            << m_totalCryptoProcessingMs << " ms\n"
-
-            << "\n========== PYTHON WORKER TIMING ==========\n"
-            << "Total TCP worker round-trip: "
-            << m_totalWorkerRoundTripMs << " ms\n"
-
-            << "\n========== AUTHENTICATION TIMING ==========\n"
-            << "End-to-end authentication latency: "
-            << authLatencyMs << " ms\n";
         csv.close();
 
-        std::cout << "\nCSV saved: " << resultFile << "\n";
+        std::cout
+            << "\nCSV saved: " << resultFile << "\n";
     }
 };
 
