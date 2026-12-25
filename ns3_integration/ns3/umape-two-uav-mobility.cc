@@ -1,6 +1,8 @@
 #include "ns3/core-module.h"
 #include "ns3/network-module.h"
 #include "ns3/internet-module.h"
+#include "ns3/ipv4-list-routing.h"
+#include "ns3/olsr-routing-protocol.h"
 #include "ns3/wifi-module.h"
 #include "ns3/mobility-module.h"
 #include "ns3/olsr-helper.h"
@@ -62,6 +64,145 @@ PhyRxDropTrace(
               << " Reason=" << reason
               << std::endl;
 }
+
+static Ptr<olsr::RoutingProtocol>
+GetOlsrProtocol(Ptr<Node> node)
+{
+    Ptr<Ipv4> ipv4 = node->GetObject<Ipv4>();
+
+    if (!ipv4)
+    {
+        return nullptr;
+    }
+
+    Ptr<Ipv4RoutingProtocol> root = ipv4->GetRoutingProtocol();
+
+    Ptr<Ipv4ListRouting> listRouting =
+        DynamicCast<Ipv4ListRouting>(root);
+
+    if (!listRouting)
+    {
+        return DynamicCast<olsr::RoutingProtocol>(root);
+    }
+
+    for (uint32_t i = 0;
+         i < listRouting->GetNRoutingProtocols();
+         ++i)
+    {
+        int16_t priority = 0;
+
+        Ptr<Ipv4RoutingProtocol> protocol =
+            listRouting->GetRoutingProtocol(i, priority);
+
+        Ptr<olsr::RoutingProtocol> olsrProtocol =
+            DynamicCast<olsr::RoutingProtocol>(protocol);
+
+        if (olsrProtocol)
+        {
+            return olsrProtocol;
+        }
+    }
+
+    return nullptr;
+}
+
+static void
+DumpOlsrNodeState(
+    Ptr<Node> node,
+    const std::string& nodeName,
+    const std::string& timestamp)
+{
+    Ptr<olsr::RoutingProtocol> protocol =
+        GetOlsrProtocol(node);
+
+    std::cout
+        << "\n========== OLSR DIAGNOSTIC =========="
+        << "\nTime: " << timestamp
+        << "\nNode: " << nodeName
+        << " (Node ID " << node->GetId() << ")"
+        << "\nSimulation time: "
+        << Simulator::Now().GetSeconds()
+        << " s\n";
+
+    if (!protocol)
+    {
+        std::cout << "ERROR: OLSR protocol not found.\n";
+        return;
+    }
+
+    std::cout << "\n[ONE-HOP NEIGHBORS]\n";
+
+    const auto& neighbors = protocol->GetNeighbors();
+
+    if (neighbors.empty())
+    {
+        std::cout << "None\n";
+    }
+
+    for (const auto& neighbor : neighbors)
+    {
+        std::cout
+            << "Neighbor: " << neighbor.neighborMainAddr
+            << " | Status: "
+            << (neighbor.status == olsr::NeighborTuple::STATUS_SYM
+                    ? "SYMMETRIC"
+                    : "NOT_SYMMETRIC")
+            << "\n";
+    }
+
+    std::cout << "\n[TWO-HOP NEIGHBORS]\n";
+
+    const auto& twoHopNeighbors =
+        protocol->GetTwoHopNeighbors();
+
+    if (twoHopNeighbors.empty())
+    {
+        std::cout << "None\n";
+    }
+
+    for (const auto& neighbor : twoHopNeighbors)
+    {
+        std::cout
+            << "Via: " << neighbor.neighborMainAddr
+            << " | Two-hop destination: "
+            << neighbor.twoHopNeighborAddr
+            << " | Expires at: "
+            << neighbor.expirationTime.GetSeconds()
+            << " s\n";
+    }
+
+    std::cout << "\n[OLSR ROUTING TABLE]\n";
+
+    const auto routes = protocol->GetRoutingTableEntries();
+
+    if (routes.empty())
+    {
+        std::cout << "None\n";
+    }
+
+    for (const auto& route : routes)
+    {
+        std::cout
+            << "Destination: " << route.destAddr
+            << " | Next hop: " << route.nextAddr
+            << " | Interface: " << route.interface
+            << " | Hops: " << route.distance
+            << "\n";
+    }
+
+    std::cout << "=====================================\n";
+}
+
+static void
+DumpOlsrStateAtTime(
+    Ptr<Node> uav2,
+    Ptr<Node> rsu2,
+    const std::string& timestamp)
+{
+    DumpOlsrNodeState(uav2, "UAV-2", timestamp);
+    DumpOlsrNodeState(rsu2, "RSU-2", timestamp);
+}
+
 struct StageStats
 {
     std::string sender;
@@ -615,26 +756,67 @@ private:
         const double distanceToUav2 =
             CalculateDistance(vehiclePosition, uav2Position);
 
-        // Trigger target-UAV authentication only when UAV-2 is
-        // reachable and meaningfully closer than UAV-1.
+        // Identify the mobility-based handover candidate.
         const bool uav2Reachable = distanceToUav2 <= 70.0;
         const bool uav2IsCloser =
             (distanceToUav2 + 10.0) < distanceToUav1;
 
-        if (uav2Reachable && uav2IsCloser)
+        const bool mobilityCandidate =
+            uav2Reachable && uav2IsCloser;
+
+        // Check Vehicle -> UAV-2 route (required for M1).
+        bool vehicleHasUav2Route = false;
+        auto vehicleOlsr = GetOlsrProtocol(m_vehicle);
+
+        if (vehicleOlsr)
+        {
+            for (const auto& route :
+                 vehicleOlsr->GetRoutingTableEntries())
+            {
+                if (route.destAddr == m_uav2Address)
+                {
+                    vehicleHasUav2Route = true;
+                    break;
+                }
+            }
+        }
+
+        // Check UAV-2 -> Vehicle route (required for M4).
+        bool uav2HasVehicleRoute = false;
+        auto uav2Olsr = GetOlsrProtocol(m_uav2);
+
+        if (uav2Olsr)
+        {
+            for (const auto& route :
+                 uav2Olsr->GetRoutingTableEntries())
+            {
+                if (route.destAddr == m_vehicleAddress)
+                {
+                    uav2HasVehicleRoute = true;
+                    break;
+                }
+            }
+        }
+
+        const bool bidirectionalRouteReady =
+            vehicleHasUav2Route && uav2HasVehicleRoute;
+
+        if (mobilityCandidate && bidirectionalRouteReady)
         {
             m_handoverStarted = true;
 
             std::cout
-                << "\n========== MOBILITY HANDOVER TRIGGER ==========\n"
+                << "\\n========== MOBILITY HANDOVER TRIGGER ==========\\n"
                 << "Simulation time: "
-                << Simulator::Now().GetSeconds() << " s\n"
+                << Simulator::Now().GetSeconds() << " s\\n"
                 << "Vehicle-to-UAV-1 distance: "
-                << distanceToUav1 << " m\n"
+                << distanceToUav1 << " m\\n"
                 << "Vehicle-to-UAV-2 distance: "
-                << distanceToUav2 << " m\n"
-                << "Starting full UMAPE re-authentication with UAV-2.\n"
-                << "===============================================\n";
+                << distanceToUav2 << " m\\n"
+                << "Vehicle -> UAV-2 OLSR route: READY\\n"
+                << "UAV-2 -> Vehicle OLSR route: READY\\n"
+                << "Starting full UMAPE re-authentication with UAV-2.\\n"
+                << "===============================================\\n";
 
             StartAuthentication(2);
             return;
@@ -1488,6 +1670,31 @@ int main(int argc, char* argv[])
         Seconds(15.0),
         routingStream);
 
+    // Capture OLSR routing convergence during vehicle movement.
+    for (const auto& snapshot :
+         std::vector<std::pair<double, std::string>>{
+             {26.0, "/tmp/umape-routes-26s.txt"},
+             {27.0, "/tmp/umape-routes-27s.txt"},
+             {28.0, "/tmp/umape-routes-28s.txt"}
+         })
+    {
+        Ptr<OutputStreamWrapper> stream =
+            routingTrace.CreateFileStream(snapshot.second);
+
+        Ipv4RoutingHelper::PrintRoutingTableAllAt(
+            Seconds(snapshot.first),
+            stream);
+    }
+
+    // Capture routes immediately before the expected M4 transmission.
+    Ptr<OutputStreamWrapper> handoverRoutingStream =
+        routingTrace.CreateFileStream(
+            "/tmp/umape-two-uav-routing-table-28.27s.txt");
+
+    Ipv4RoutingHelper::PrintRoutingTableAllAt(
+        Seconds(28.27),
+        handoverRoutingStream);
+
     // ------------------------------------------------
     // IP addressing
     // ------------------------------------------------
@@ -1506,6 +1713,28 @@ int main(int argc, char* argv[])
     Ipv4Address rsu1Address = interfaces.GetAddress(2);
     Ipv4Address uav2Address = interfaces.GetAddress(3);
     Ipv4Address rsu2Address = interfaces.GetAddress(4);
+
+    // Inspect OLSR neighbor and route state during mobility.
+    Simulator::Schedule(
+        Seconds(26.0),
+        &DumpOlsrStateAtTime,
+        uav2, rsu2, std::string("26.0s"));
+
+    Simulator::Schedule(
+        Seconds(27.0),
+        &DumpOlsrStateAtTime,
+        uav2, rsu2, std::string("27.0s"));
+
+    Simulator::Schedule(
+        Seconds(28.0),
+        &DumpOlsrStateAtTime,
+        uav2, rsu2, std::string("28.0s"));
+
+    Simulator::Schedule(
+        Seconds(28.27),
+        &DumpOlsrStateAtTime,
+        uav2, rsu2, std::string("28.27s"));
+
 
     std::cout
         << "\n========== FIVE-NODE TOPOLOGY ==========\n"
